@@ -7,8 +7,7 @@ function Home() {
   const [menuAbierto, setMenuAbierto] = useState(false);
   useEffect(() => {
   const reproducir = () => {
-    const audio = new Audio("/bienvenida .mp3");
-    audio.play();
+    
     document.removeEventListener("click", reproducir);
   };
 
