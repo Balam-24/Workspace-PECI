@@ -1,68 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
-const categorias = [
-  {
-    nombre: "Naturaleza",
-    maya: "K'áax",
-    emoji: "🌿",
-    palabras: [
-      { es: "Agua", maya: "Ja'", emoji: "💧" },
-      { es: "Árbol", maya: "Che'", emoji: "🌳" },
-      { es: "Sol", maya: "K'in", emoji: "☀️" },
-      { es: "Luna", maya: "Uj", emoji: "🌙" },
-      { es: "Tierra", maya: "Lu'um", emoji: "🌍" },
-      { es: "Flor", maya: "Lol", emoji: "🌺" },
-      { es: "Viento", maya: "Iik'", emoji: "💨" },
-      { es: "Fuego", maya: "K'áak'", emoji: "🔥" },
-    ],
-  },
-  {
-    nombre: "Animales",
-    maya: "Ba'alche'ob",
-    emoji: "🐆",
-    palabras: [
-      { es: "Jaguar", maya: "Balam", emoji: "🐆" },
-      { es: "Pájaro", maya: "Ch'iich'", emoji: "🐦" },
-      { es: "Pez", maya: "Kay", emoji: "🐟" },
-      { es: "Serpiente", maya: "Kan", emoji: "🐍" },
-      { es: "Tortuga", maya: "Aak", emoji: "🐢" },
-      { es: "Mariposa", maya: "Pepen", emoji: "🦋" },
-      { es: "Perro", maya: "Pek'", emoji: "🐕" },
-      { es: "Venado", maya: "Keh", emoji: "🦌" },
-    ],
-  },
-  {
-    nombre: "Familia",
-    maya: "Láak'o'ob",
-    emoji: "👨‍👩‍👧",
-    palabras: [
-      { es: "Mamá", maya: "Naah", emoji: "👩" },
-      { es: "Papá", maya: "Taata", emoji: "👨" },
-      { es: "Abuelo", maya: "Nool", emoji: "👴" },
-      { es: "Abuela", maya: "Chiich", emoji: "👵" },
-      { es: "Hijo", maya: "Paal", emoji: "👦" },
-      { es: "Hermano", maya: "Suku'un", emoji: "👦" },
-      { es: "Amigo", maya: "Láak'", emoji: "🤝" },
-      { es: "Niño", maya: "Paal", emoji: "🧒" },
-    ],
-  },
-  {
-    nombre: "Comida",
-    maya: "Hanal",
-    emoji: "🌽",
-    palabras: [
-      { es: "Maíz", maya: "Ixi'im", emoji: "🌽" },
-      { es: "Tortilla", maya: "Waaj", emoji: "🫓" },
-      { es: "Frijol", maya: "Iib", emoji: "🫘" },
-      { es: "Chile", maya: "Iik", emoji: "🌶️" },
-      { es: "Miel", maya: "Kaab", emoji: "🍯" },
-      { es: "Agua", maya: "Ja'", emoji: "💧" },
-      { es: "Calabaza", maya: "K'uum", emoji: "🎃" },
-      { es: "Carne", maya: "Bak'", emoji: "🥩" },
-    ],
-  },
-];
+import { categorias } from "../data/vocabulario";
+import { pronunciar } from "../data/voz";
 
 export default function AprenderPalabras() {
   const [categoriaActiva, setCategoriaActiva] = useState(0);
@@ -79,11 +18,7 @@ export default function AprenderPalabras() {
     if (!aprendidas.includes(key)) {
       setAprendidas(prev => [...prev, key]);
     }
-    // Pronunciar en maya
-    const u = new SpeechSynthesisUtterance(palabra.maya);
-    u.lang = "es-MX";
-    u.rate = 0.7;
-    window.speechSynthesis.speak(u);
+    pronunciar(palabra.maya);
   };
 
   const totalAprendidas = aprendidas.length;
@@ -172,12 +107,7 @@ export default function AprenderPalabras() {
               <div className="bg-purple-50 rounded-2xl p-6 mt-2">
                 <p className="text-5xl font-bold text-[#6A2F8C] mb-2">{palabraActiva.maya}</p>
                 <button
-                  onClick={() => {
-                    const u = new SpeechSynthesisUtterance(palabraActiva.maya);
-                    u.lang = "es-MX";
-                    u.rate = 0.6;
-                    window.speechSynthesis.speak(u);
-                  }}
+                  onClick={() => pronunciar(palabraActiva.maya)}
                   className="bg-purple-100 text-purple-800 px-4 py-2 rounded-xl font-bold hover:scale-105 transition text-sm"
                 >
                   🔊 Escuchar de nuevo

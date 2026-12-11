@@ -6,8 +6,8 @@ export default function PlantasMenu() {
       emoji: "📖",
       titulo: "Explora las Plantas",
       maya: "Kaxtik le paak'alo'ob",
-      descripcion: "Aprende para qué sirve cada planta medicinal maya tocando las tarjetas.",
-      descripcionMaya: "Ka'ansaj ba'ax ku beetik amal paak'al ts'aak maya",
+      descripcion: "Toca cada planta para saber cómo es, de dónde viene y cómo la usan las familias de Yucatán.",
+      descripcionMaya: "",
       ruta: "/saberes/plantas/explora",
       fondo: "bg-gradient-to-br from-green-400 to-teal-600",
       color: "hover:bg-[#E8F5E9] border-green-300",
@@ -18,13 +18,13 @@ export default function PlantasMenu() {
       emoji: "🔍",
       titulo: "Identifica la Planta",
       maya: "Na'at le paak'al ts'aak",
-      descripcion: "Te mostramos síntomas y tú eliges qué planta medicinal usar para curar.",
-      descripcionMaya: "K ts'aik u k'ojol yéetel ta kaxtik ba'ax paak'al ku ts'aak",
+      descripcion: "Lee una pista y adivina de qué planta se trata.",
+      descripcionMaya: "",
       ruta: "/saberes/plantas/identifica",
       fondo: "bg-gradient-to-br from-teal-400 to-cyan-600",
       color: "hover:bg-[#E0F7F4] border-teal-300",
       btn: "bg-teal-700 hover:bg-teal-900",
-      decorEmoji: ["💊", "🌱", "✨"],
+      decorEmoji: ["🔍", "🌱", "✨"],
     },
   ];
 
@@ -51,10 +51,7 @@ export default function PlantasMenu() {
           </h1>
           <p className="italic text-green-100 text-xl mb-4">Le Paak'al Ts'aak</p>
           <p className="text-green-50 text-lg max-w-xl mx-auto">
-            Los mayas conocían el poder curativo de las plantas. ¡Aprende sus secretos jugando!
-          </p>
-          <p className="italic text-green-200 text-sm mt-2">
-            Le maaya'ob u wojel u ts'aak le paak'alo'ob — Ko'ox kanik báaxal
+            Conoce las plantas que crecen en los solares de Yucatán y lo que las familias saben de ellas.
           </p>
         </div>
       </div>
@@ -123,10 +120,7 @@ export default function PlantasMenu() {
           <h3 className="text-3xl font-bold text-white mb-2">¿Sabías que...?</h3>
           <p className="italic text-green-100 mb-3">Ba'ax a wojel wáaj...</p>
           <p className="text-green-50 max-w-xl mx-auto">
-            Los mayas usaban más de 300 plantas diferentes para curar enfermedades. Muchas de estas plantas se siguen usando en la medicina moderna.
-          </p>
-          <p className="italic text-green-200 text-sm mt-3">
-            Le maaya'ob ku kaxtik yaan 300 paak'al ts'aak — Beetik yaan ichil le ts'aak nojoch
+            En los solares de Yucatán conviven plantas nativas, como la chaya, con plantas que llegaron de otros continentes, como la ruda o la sábila.
           </p>
         </div>
       </div>

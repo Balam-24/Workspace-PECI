@@ -23,6 +23,7 @@ import PlantasMenu from "./pages/PlantasMenu";
 import ExploraPlantas from "./pages/ExploraPlantas";
 import IdentificaPlanta from "./pages/IdentificaPlanta";
 import MenuFlotante from "./components/MenuFlotante";
+import AvisoMaya from "./components/AvisoMaya";
 
 function RutaProtegida({ children }) {
   const { usuario } = useAuth();
@@ -37,6 +38,7 @@ function MenuFlotanteProtegido() {
 function App() {
   return (
     <BrowserRouter>
+      <AvisoMaya />
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<RutaProtegida><Home /></RutaProtegida>} />

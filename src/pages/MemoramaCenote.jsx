@@ -1,18 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { palabras } from "../data/vocabulario";
 
-const pares = [
-  { es: "Agua",      maya: "Ja'",       emoji: "💧" },
-  { es: "Cenote",    maya: "Ts'ono'ot", emoji: "🌊" },
-  { es: "Pez",       maya: "Kay",       emoji: "🐟" },
-  { es: "Tierra",    maya: "Lu'um",     emoji: "🌍" },
-  { es: "Árbol",     maya: "Che'",      emoji: "🌳" },
-  { es: "Sol",       maya: "K'in",      emoji: "☀️" },
-  { es: "Luna",      maya: "Uj",        emoji: "🌙" },
-  { es: "Tortuga",   maya: "Aak",       emoji: "🐢" },
-  { es: "Flor",      maya: "Lol",       emoji: "🌺" },
-  { es: "Jaguar",    maya: "Balam",     emoji: "🐆" },
-];
+const pares = palabras(
+  "Agua", "Cenote", "Pez", "Tierra", "Árbol",
+  "Sol", "Luna", "Tortuga", "Flor", "Jaguar",
+);
 
 const colores = [
   "bg-blue-100 border-blue-400",

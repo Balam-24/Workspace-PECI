@@ -1,80 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
-const plantas = [
-  {
-    nombre: "Chaya",
-    maya: "Chaay",
-    emoji: "🌿",
-    color: "bg-green-100 border-green-300",
-    para: "Diabetes y presión alta",
-    paraMaya: "Kuxtal yéetel k'ojol k'i'ik'",
-    como: "Se hierven las hojas y se toma como té",
-    comoMaya: "Ku chukbaltik u le'il yéetel ku uk'ul bey té",
-    dato: "La chaya tiene más vitamina C que la naranja",
-    datoMaya: "Le chaay yaan u mas vitamina C ich chik'in",
-  },
-  {
-    nombre: "Sábila",
-    maya: "Salviya",
-    emoji: "🌵",
-    color: "bg-lime-100 border-lime-300",
-    para: "Quemaduras y heridas en la piel",
-    paraMaya: "K'áak' yéetel k'ojol tu pool pek'",
-    como: "Se aplica el gel de la hoja directamente en la piel",
-    comoMaya: "Ku ts'aik u gel u le'il tu yok'ol pek'",
-    dato: "Los mayas la llamaban la planta de la inmortalidad",
-    datoMaya: "Le maaya'ob ku k'aaba'tik u paak'al kuxtal",
-  },
-  {
-    nombre: "Ruda",
-    maya: "Ruda",
-    emoji: "🌱",
-    color: "bg-teal-100 border-teal-300",
-    para: "Dolores de cabeza y nervios",
-    paraMaya: "K'ojol pol yéetel xikin",
-    como: "Se frota en la frente o se toma como té",
-    comoMaya: "Ku ts'aik tu pol wáaj ku uk'ul bey té",
-    dato: "Su olor fuerte ahuyenta los malos espíritus según la tradición maya",
-    datoMaya: "U bak'el chowak ku xíimbaltik le ik'o'ob k'aas",
-  },
-  {
-    nombre: "Epazote",
-    maya: "Apasot",
-    emoji: "🍃",
-    color: "bg-emerald-100 border-emerald-300",
-    para: "Dolor de estómago y parásitos",
-    paraMaya: "K'ojol nak' yéetel k'aas bicho",
-    como: "Se hierve con frijoles o se toma como té",
-    comoMaya: "Ku chukbaltik yéetel iib wáaj ku uk'ul bey té",
-    dato: "Los mayas lo usaban para cocinar y curar al mismo tiempo",
-    datoMaya: "Le maaya'ob ku kaxtik tu hanal yéetel tu ts'aak",
-  },
-  {
-    nombre: "Albahaca",
-    maya: "Albaaka",
-    emoji: "🌺",
-    color: "bg-cyan-100 border-cyan-300",
-    para: "Fiebre y dolor de garganta",
-    paraMaya: "Ch'ujuk yéetel k'ojol kaal",
-    como: "Se hace té con las hojas frescas",
-    comoMaya: "Ku beetik té yéetel u le'il k'as",
-    dato: "Su aroma relaja y ayuda a dormir mejor",
-    datoMaya: "U bak'el ku kanáantik u wenel",
-  },
-  {
-    nombre: "Hierba Buena",
-    maya: "Yerbabuena",
-    emoji: "🍵",
-    color: "bg-green-100 border-green-400",
-    para: "Náuseas y malestar estomacal",
-    paraMaya: "K'ojol nak' yéetel puul",
-    como: "Se toma como té caliente después de comer",
-    comoMaya: "Ku uk'ul bey té k'áak' ts'o'ok u hanal",
-    dato: "Es una de las plantas medicinales más usadas en Yucatán",
-    datoMaya: "Jump'éel u mas kaxtikil paak'al ts'aak tu Yucatán",
-  },
-];
+import { plantas, AVISO_PLANTAS } from "../data/plantas";
 
 export default function ExploraPlantas() {
   const [activa, setActiva] = useState(null);
@@ -98,8 +24,8 @@ export default function ExploraPlantas() {
           <Link to="/saberes/plantas" className="text-green-100 font-bold hover:text-white transition">← Volver</Link>
           <h1 className="text-4xl font-bold text-white mt-3 mb-1">📖 Explora las Plantas</h1>
           <p className="italic text-green-100 mb-2">Kaxtik le paak'alo'ob</p>
-          <p className="text-green-50 text-sm">Toca cada planta para aprender sus secretos medicinales</p>
-          <p className="italic text-green-200 text-xs mt-1">Taach u paak'al — ba'ax ku ts'aik ts'aak</p>
+          <p className="text-green-50 text-sm">Toca cada planta para saber cómo es, de dónde viene y cómo la usan las familias de Yucatán.</p>
+          <p role="note" className="mt-4 bg-white/15 rounded-2xl px-4 py-3 text-white text-sm font-semibold">⚠️ {AVISO_PLANTAS}</p>
         </div>
       </div>
 
@@ -146,21 +72,18 @@ export default function ExploraPlantas() {
 
             <div className="space-y-4">
               <div className="bg-green-50 rounded-2xl p-4 border-l-4 border-green-400">
-                <p className="font-bold text-green-800 mb-1">💊 ¿Para qué sirve?</p>
-                <p className="text-gray-700">{activa.para}</p>
-                <p className="text-sm italic text-[#A98467] mt-1">{activa.paraMaya}</p>
+                <p className="font-bold text-green-800 mb-1">👀 ¿Cómo es?</p>
+                <p className="text-gray-700">{activa.comoEs}</p>
               </div>
 
               <div className="bg-teal-50 rounded-2xl p-4 border-l-4 border-teal-400">
-                <p className="font-bold text-teal-800 mb-1">🍵 ¿Cómo se usa?</p>
-                <p className="text-gray-700">{activa.como}</p>
-                <p className="text-sm italic text-[#A98467] mt-1">{activa.comoMaya}</p>
+                <p className="font-bold text-teal-800 mb-1">🧭 ¿De dónde viene?</p>
+                <p className="text-gray-700">{activa.origen}</p>
               </div>
 
               <div className="bg-[#FFF9E6] rounded-2xl p-4 border-l-4 border-[#E9C46A]">
-                <p className="font-bold text-[#854F0B] mb-1">💡 ¿Sabías que...?</p>
-                <p className="text-gray-700">{activa.dato}</p>
-                <p className="text-sm italic text-[#A98467] mt-1">{activa.datoMaya}</p>
+                <p className="font-bold text-[#854F0B] mb-1">🏡 En las casas de Yucatán</p>
+                <p className="text-gray-700">{activa.tradicion}</p>
               </div>
             </div>
 
@@ -181,8 +104,7 @@ export default function ExploraPlantas() {
         {!activa && (
           <div className="bg-white rounded-[35px] p-8 w-full text-center shadow-lg">
             <p className="text-6xl mb-4">👆</p>
-            <p className="text-gray-500">Toca una planta para descubrir sus secretos</p>
-            <p className="italic text-[#A98467] text-sm mt-2">Taach u paak'al — ku yojel u ts'aak</p>
+            <p className="text-gray-500">Toca una planta para conocerla</p>
           </div>
         )}
       </div>

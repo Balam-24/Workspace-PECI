@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { palabras } from "../data/vocabulario";
+import { pronunciar } from "../data/voz";
 
 const juegos = [
   { nombre: "Clasifica la Basura", emoji: "♻️", ruta: "/game/reciclaje" },
@@ -10,20 +12,10 @@ const juegos = [
   { nombre: "Memorama Maya", emoji: "🌿", ruta: "/game/cenote/memorama" },
 ];
 
-const lecturaMaya = [
-  { español: "Bienvenido", maya: "Ka'aten", pronunciacion: "Ka-a-ten" },
-  { español: "Agua", maya: "Ja'", pronunciacion: "Ja" },
-  { español: "Árbol", maya: "Che'", pronunciacion: "Che" },
-  { español: "Jaguar", maya: "Balam", pronunciacion: "Ba-lam" },
-  { español: "Tierra", maya: "Lu'um", pronunciacion: "Lu-um" },
-  { español: "Sol", maya: "K'in", pronunciacion: "K-in" },
-  { español: "Luna", maya: "Uj", pronunciacion: "Uj" },
-  { español: "Maíz", maya: "Ixi'im", pronunciacion: "I-xi-im" },
-  { español: "Cenote", maya: "Ts'ono'ot", pronunciacion: "Ts-o-no-ot" },
-  { español: "Selva", maya: "K'áax", pronunciacion: "K-aax" },
-  { español: "Flor", maya: "Lol", pronunciacion: "Lol" },
-  { español: "Pez", maya: "Kay", pronunciacion: "Kay" },
-];
+const lecturaMaya = palabras(
+  "Bienvenido", "Agua", "Árbol", "Jaguar", "Tierra", "Sol",
+  "Luna", "Maíz", "Cenote", "Selva", "Flor", "Pez",
+);
 
 export default function MenuFlotante() {
   const [abierto, setAbierto] = useState(false);
@@ -130,12 +122,7 @@ export default function MenuFlotante() {
                 {lecturaMaya.map((p, i) => (
                   <button
                     key={i}
-                    onClick={() => {
-                      const u = new SpeechSynthesisUtterance(p.maya);
-                      u.lang = "es-MX";
-                      u.rate = 0.7;
-                      window.speechSynthesis.speak(u);
-                    }}
+                    onClick={() => pronunciar(p.maya)}
                     className="w-full flex justify-between items-center bg-[#F4F0E6] rounded-2xl px-4 py-2 hover:bg-[#E9C46A] transition duration-200"
                   >
                     <div className="text-left">
@@ -143,7 +130,7 @@ export default function MenuFlotante() {
                       <p className="text-xs text-[#A98467] italic">{p.pronunciacion}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-gray-500">{p.español}</p>
+                      <p className="text-xs text-gray-500">{p.es}</p>
                       <span className="text-lg">🔊</span>
                     </div>
                   </button>
