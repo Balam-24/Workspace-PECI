@@ -12,11 +12,6 @@ export default function Progreso() {
     navigate("/login");
   };
 
-  if (!usuario) {
-    navigate("/login");
-    return null;
-  }
-
   return (
     <div className="min-h-screen bg-[#F4F0E6]">
 
@@ -27,11 +22,20 @@ export default function Progreso() {
           ← Volver al inicio
         </Link>
         <div className="flex items-center gap-6 mt-6">
-          <img
-            src={usuario.photoURL}
-            alt={usuario.displayName}
-            className="w-20 h-20 rounded-full border-4 border-[#E9C46A] shadow-xl"
-          />
+          {usuario.photoURL ? (
+            <img
+              src={usuario.photoURL}
+              alt=""
+              className="w-20 h-20 rounded-full border-4 border-[#E9C46A] shadow-xl"
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="w-20 h-20 rounded-full border-4 border-[#E9C46A] shadow-xl bg-[#2C5F4D] text-white text-3xl font-bold flex items-center justify-center"
+            >
+              {(usuario.displayName || usuario.email || "?").charAt(0).toUpperCase()}
+            </div>
+          )}
           <div>
             <h1 className="text-3xl font-bold text-white">{usuario.displayName}</h1>
             <p className="text-green-300 text-sm">{usuario.email}</p>

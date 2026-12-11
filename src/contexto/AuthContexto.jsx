@@ -23,6 +23,8 @@ export function AuthProveedor({ children }) {
   );
 }
 
+// El hook vive junto a su proveedor a propósito; solo afecta al recargado en caliente.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   return useContext(AuthContexto);
 }

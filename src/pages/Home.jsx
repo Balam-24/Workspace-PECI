@@ -1,22 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { useState, useEffect } from "react";
-
 function Home() {
-
   const [menuAbierto, setMenuAbierto] = useState(false);
-  useEffect(() => {
-  const reproducir = () => {
-    
-    document.removeEventListener("click", reproducir);
-  };
-
-  document.addEventListener("click", reproducir);
-
-  return () => {
-    document.removeEventListener("click", reproducir);
-  };
-}, []);
 
   const sections = [
     {

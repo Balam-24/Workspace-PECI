@@ -1,16 +1,20 @@
-# React + Vite
+# MayaPlay
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web con juegos para que niñas y niños de 8 a 12 años aprendan lengua maya, cultura maya y cuidado del medio ambiente. Proyecto de estancia de investigación en el ITSSY (Oxkutzcab, Yucatán).
 
-Currently, two official plugins are available:
+Hecha con React 19, Vite, Tailwind CSS 4, react-router-dom y Firebase (Auth y Firestore).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Ejecutar
 
-## React Compiler
+```bash
+npm install
+npm run dev      # servidor de desarrollo
+npm run build    # build de producción en dist/
+npm run lint
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Despliegue
 
-## Expanding the ESLint configuration
+Netlify compila con `npm run build` y publica `dist/`. `public/_redirects` envía todas las rutas a `index.html`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Para que el inicio de sesión funcione en un dominio nuevo, agrégalo en Firebase Console → Authentication → Settings → Authorized domains.

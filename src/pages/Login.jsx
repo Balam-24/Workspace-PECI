@@ -3,6 +3,21 @@ import { signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPass
 import { auth, provider } from "../firebase";
 import { useNavigate } from "react-router-dom";
 
+const ERRORES = {
+  "auth/invalid-credential": "El correo o la contraseña no coinciden. Revísalos e inténtalo otra vez.",
+  "auth/invalid-email": "Ese correo no es válido. Revisa que esté bien escrito.",
+  "auth/missing-password": "Escribe tu contraseña.",
+  "auth/email-already-in-use": "Ese correo ya tiene cuenta. Inicia sesión.",
+  "auth/weak-password": "La contraseña necesita al menos 6 caracteres.",
+  "auth/too-many-requests": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+  "auth/popup-closed-by-user": "Se cerró la ventana de Google antes de terminar.",
+  "auth/unauthorized-domain": "Este sitio aún no está autorizado en Firebase para iniciar sesión.",
+  "auth/network-request-failed": "No hay conexión. Revisa tu internet.",
+};
+
+const mensajeDeError = (codigo) =>
+  ERRORES[codigo] ?? "No se pudo iniciar sesión. Inténtalo otra vez.";
+
 export default function Login() {
   const navigate = useNavigate();
   const [nombre, setNombre] = useState("");
@@ -12,15 +27,17 @@ export default function Login() {
   const [error, setError] = useState("");
 
   const loginConGoogle = async () => {
+    setError("");
     try {
       await signInWithPopup(auth, provider);
       navigate("/");
-    } catch (error) {
-      setError("Error al iniciar con Google");
+    } catch (err) {
+      setError(mensajeDeError(err.code));
     }
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
     setError("");
     try {
       if (esRegistro) {
@@ -31,11 +48,7 @@ export default function Login() {
       }
       navigate("/");
     } catch (err) {
-      if (err.code === "auth/user-not-found") setError("Usuario no encontrado");
-      else if (err.code === "auth/wrong-password") setError("Contraseña incorrecta");
-      else if (err.code === "auth/email-already-in-use") setError("El correo ya está registrado");
-      else if (err.code === "auth/weak-password") setError("La contraseña debe tener al menos 6 caracteres");
-      else setError("Error al iniciar sesión");
+      setError(mensajeDeError(err.code));
     }
   };
 
@@ -57,11 +70,14 @@ export default function Login() {
         </p>
 
         {/* Formulario */}
+        <form onSubmit={handleSubmit}>
         <div className="space-y-4 mb-4">
           {esRegistro && (
             <input
               type="text"
               placeholder="Tu nombre"
+              aria-label="Tu nombre"
+              autoComplete="given-name"
               value={nombre}
               onChange={e => setNombre(e.target.value)}
               className="w-full border-2 border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#2C5F4D] text-gray-700"
@@ -70,6 +86,8 @@ export default function Login() {
           <input
             type="email"
             placeholder="Correo electrónico"
+            aria-label="Correo electrónico"
+            autoComplete="email"
             value={correo}
             onChange={e => setCorreo(e.target.value)}
             className="w-full border-2 border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#2C5F4D] text-gray-700"
@@ -77,20 +95,23 @@ export default function Login() {
           <input
             type="password"
             placeholder="Contraseña"
+            aria-label="Contraseña"
+            autoComplete={esRegistro ? "new-password" : "current-password"}
             value={contrasena}
             onChange={e => setContrasena(e.target.value)}
             className="w-full border-2 border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#2C5F4D] text-gray-700"
           />
         </div>
 
-        {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
+        {error && <p role="alert" className="text-red-600 text-sm mb-4">{error}</p>}
 
         <button
-          onClick={handleSubmit}
+          type="submit"
           className="w-full bg-[#2C5F4D] text-white py-3 rounded-2xl font-bold hover:bg-[#1E3D32] hover:scale-105 transition duration-300 mb-4"
         >
           {esRegistro ? "Registrarse" : "Iniciar sesión"}
         </button>
+        </form>
 
         <p className="text-gray-400 text-sm mb-4">— o —</p>
 
