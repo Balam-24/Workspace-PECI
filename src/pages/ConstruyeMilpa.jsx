@@ -16,10 +16,10 @@ const plantasMilpa = [
 ];
 
 const zonasMilpa = [
-  { id: "centro", label: "Centro", maya: "Nohol", descripcion: "Planta alta que da sombra", descripcionMaya: "Paak'al nohoch ku ts'aik yiik'al", plantaCorrecta: 1, color: "bg-yellow-100 border-yellow-400" },
-  { id: "alrededor", label: "Alrededor del maíz", maya: "Peek' ixi'im", descripcion: "Se trepa por las plantas altas", descripcionMaya: "Ku xíimbal yok'ol le nohoch paak'alo'ob", plantaCorrecta: 2, color: "bg-green-100 border-green-400" },
-  { id: "suelo", label: "En el suelo", maya: "Yok'ol lu'um", descripcion: "Cubre la tierra y la protege", descripcionMaya: "Ku taapal le lu'um yéetel ku kanáantik", plantaCorrecta: 3, color: "bg-lime-100 border-lime-400" },
-  { id: "orilla", label: "En la orilla", maya: "Tu k'ante'", descripcion: "Protege los bordes de la milpa", descripcionMaya: "Ku kanáantik u nojol le kool", plantaCorrecta: 4, color: "bg-red-100 border-red-400" },
+  { id: "centro", label: "Centro", maya: "Nohol", descripcion: "Planta alta que da sombra", descripcionMaya: "Paak'al nohoch ku ts'aik yiik'al", plantaCorrecta: 1, color: "bg-white border-hilo/40" },
+  { id: "alrededor", label: "Alrededor del maíz", maya: "Peek' ixi'im", descripcion: "Se trepa por las plantas altas", descripcionMaya: "Ku xíimbal yok'ol le nohoch paak'alo'ob", plantaCorrecta: 2, color: "bg-white border-hilo/40" },
+  { id: "suelo", label: "En el suelo", maya: "Yok'ol lu'um", descripcion: "Cubre la tierra y la protege", descripcionMaya: "Ku taapal le lu'um yéetel ku kanáantik", plantaCorrecta: 3, color: "bg-white border-hilo/40" },
+  { id: "orilla", label: "En la orilla", maya: "Tu k'ante'", descripcion: "Protege los bordes de la milpa", descripcionMaya: "Ku kanáantik u nojol le kool", plantaCorrecta: 4, color: "bg-white border-hilo/40" },
 ];
 
 function ConstruyeMilpa({ reiniciar }) {
@@ -52,7 +52,6 @@ function ConstruyeMilpa({ reiniciar }) {
         titulo="¡Milpa completa!"
         maya="Ts'o'ok le kool — ¡Terminaste!"
         puntos={puntaje}
-        icono="🌽"
         reflexion="¡Construiste una milpa maya! La milpa es sabia: cada planta ayuda a las demás. El maíz da soporte al frijol, el frijol da nutrientes a la tierra y la calabaza cubre el suelo para mantener la humedad."
         reflexionMaya="Le kool maya u na'atil k nool — La milpa maya es la sabiduría de nuestros abuelos"
         onReiniciar={reiniciar}
@@ -63,11 +62,11 @@ function ConstruyeMilpa({ reiniciar }) {
 
   return (
     <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/game/milpa" titulo="🌽 Construye tu Milpa" maya="Pak' le kool" />
+      <Encabezado tema={tema} volver="/game/milpa" titulo="Construye tu Milpa" maya="Pak' le kool" />
       <Marcador tema={tema} puntos={puntaje} contador={`${Object.keys(colocadas).length}/${zonasMilpa.length} zonas`} />
 
       <div className="p-6 w-full max-w-3xl">
-        <p className="text-center text-yellow-800 font-bold mb-8">
+        <p className="text-center text-hilo font-bold mb-8">
           {elegida
             ? `Ahora toca la zona donde va: ${elegida.emoji} ${elegida.nombre}`
             : "Toca una planta y luego la zona de la milpa donde va"}
@@ -83,18 +82,18 @@ function ConstruyeMilpa({ reiniciar }) {
                 onClick={() => colocar(zona)}
                 disabled={!elegida || !!planta}
                 className={`${zona.color} border-2 rounded-3xl p-5 min-h-[160px] text-left transition duration-300
-                  ${elegida && !planta ? "scale-[1.02] shadow-xl" : ""}
+                  ${elegida && !planta ? "scale-[1.02]" : ""}
                   ${fb ? (fb.correcto ? "bg-green-200 border-green-500" : "bg-red-100 border-red-400") : ""}`}
               >
-                <span className="block font-bold text-gray-800 mb-1">{zona.label}</span>
-                <span className="block text-xs italic text-[#A98467] mb-1">{zona.maya}</span>
-                <span className="block text-xs text-gray-600 mb-1">{zona.descripcion}</span>
-                <span className="block text-xs italic text-[#A98467] mb-3">{zona.descripcionMaya}</span>
+                <span className="block font-bold text-hilo mb-1">{zona.label}</span>
+                <span className="block text-xs italic text-caoba mb-1">{zona.maya}</span>
+                <span className="block text-xs text-tinta mb-1">{zona.descripcion}</span>
+                <span className="block text-xs italic text-caoba mb-3">{zona.descripcionMaya}</span>
                 {planta && (
                   <span className="block bg-white rounded-2xl p-2 text-center">
                     <span className="block text-3xl">{planta.emoji}</span>
-                    <span className="block text-xs font-bold text-gray-700">{planta.nombre}</span>
-                    <span className="block text-xs italic text-[#A98467]">{planta.maya}</span>
+                    <span className="block text-xs font-bold text-hilo">{planta.nombre}</span>
+                    <span className="block text-xs italic text-caoba">{planta.maya}</span>
                   </span>
                 )}
                 {fb && (
@@ -107,20 +106,20 @@ function ConstruyeMilpa({ reiniciar }) {
           })}
         </div>
 
-        <p className="text-center text-yellow-800 font-bold mb-1">Plantas disponibles</p>
-        <p className="text-center italic text-[#A98467] text-sm mb-4">Le paak'alo'ob yaan — Las plantas disponibles</p>
+        <p className="text-center text-hilo font-bold mb-1">Plantas disponibles</p>
+        <p className="text-center italic text-caoba text-sm mb-4">Le paak'alo'ob yaan — Las plantas disponibles</p>
         <div className="flex flex-wrap gap-4 justify-center">
           {pendientes.map((planta) => (
             <button
               key={planta.id}
               onClick={() => setElegida(planta)}
               aria-pressed={elegida?.id === planta.id}
-              className={`bg-white rounded-2xl px-5 py-4 shadow-lg transition duration-200 text-center border-2
-                ${elegida?.id === planta.id ? "border-yellow-600 ring-4 ring-yellow-300 scale-105" : "border-yellow-200 hover:scale-105"}`}
+              className={`bg-white rounded-2xl px-5 py-4 transition duration-200 text-center border-2
+                ${elegida?.id === planta.id ? "border-hilo ring-4 ring-ocre scale-105" : "border-hilo/30"}`}
             >
               <span className="block text-4xl mb-1">{planta.emoji}</span>
-              <span className="block font-bold text-gray-800 text-sm">{planta.nombre}</span>
-              <span className="block text-xs italic text-[#A98467]">{planta.maya}</span>
+              <span className="block font-bold text-hilo text-sm">{planta.nombre}</span>
+              <span className="block text-xs italic text-caoba">{planta.maya}</span>
             </button>
           ))}
         </div>

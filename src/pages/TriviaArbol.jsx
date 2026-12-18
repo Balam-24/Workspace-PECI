@@ -161,7 +161,6 @@ function TriviaArbol({ reiniciar }) {
         maya="Ts'o'ok le trivia"
         puntos={puntaje}
         porcentaje={porcentaje}
-        icono="🌳"
         reflexion={(p) =>
           p >= 80
             ? "¡Eres un verdadero guardián de la selva maya! Los árboles son la memoria viva de nuestra tierra. Cuidarlos es cuidar nuestra historia."
@@ -171,24 +170,24 @@ function TriviaArbol({ reiniciar }) {
         }
         reflexionMaya="Le k'áax maya u puksi'ik'al k lu'um — La selva maya es el corazón de nuestra tierra"
         onReiniciar={reiniciar}
-        enlaces={[{ to: "/game/arbol/mapa", texto: "Completa en Maya 🔤" }, { to: "/game/arbol", texto: "Volver" }]}
+        enlaces={[{ to: "/game/arbol/mapa", texto: "Completa en Maya" }, { to: "/game/arbol", texto: "Volver" }]}
       />
     );
   }
 
   return (
     <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/game/arbol" titulo="❓ Trivia de la Selva" maya="Trivia k'áax" />
+      <Encabezado tema={tema} volver="/game/arbol" titulo="Trivia de la Selva" maya="Trivia k'áax" />
       <Marcador tema={tema} puntos={puntaje} avance={actual / preguntasMezcladas.length} contador={`${actual + 1}/${preguntasMezcladas.length}`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
         {/* Pregunta */}
-        <div className="bg-white rounded-[35px] shadow-2xl p-8 w-full mb-6 text-center">
+        <div className="bg-white rounded-2xl border-2 border-hilo p-8 w-full mb-6 text-center">
           <div className="text-7xl mb-4">{pregunta.emoji}</div>
-          <p className="text-xs text-gray-400 mb-2">{actual + 1} / {preguntasMezcladas.length}</p>
-          <h2 className="text-2xl font-bold text-gray-800 mb-1">{pregunta.pregunta}</h2>
-          <p className="italic text-[#A98467] text-sm">{pregunta.maya}</p>
+          <p className="text-xs text-tinta mb-2">{actual + 1} / {preguntasMezcladas.length}</p>
+          <h2 className="text-2xl font-bold text-hilo mb-1">{pregunta.pregunta}</h2>
+          <p className="italic text-caoba text-sm">{pregunta.maya}</p>
         </div>
 
         {/* Opciones */}
@@ -199,17 +198,17 @@ function TriviaArbol({ reiniciar }) {
               onClick={() => responder(index)}
               className={`p-5 rounded-2xl font-bold text-center transition duration-200 border-2
                 ${seleccion === null
-                  ? "bg-white border-green-200 hover:bg-green-50 hover:scale-105 shadow"
+                  ? "bg-white border-hilo/40 hover:border-hilo hover:bg-(--hilo)/5"
                   : index === pregunta.correcta
                     ? "bg-green-200 border-green-500 text-green-800"
                     : seleccion === index
                       ? "bg-red-100 border-red-400 text-red-700"
-                      : "bg-gray-50 border-gray-200 opacity-50"}
+                      : "bg-piedra-clara border-hilo/20 opacity-50"}
               `}
             >
-              <p className="font-bold text-gray-800 text-sm">{opcion.es}</p>
+              <p className="font-bold text-hilo text-sm">{opcion.es}</p>
               {opcion.maya && (
-                <p className="text-xs italic text-[#A98467] mt-1">{opcion.maya}</p>
+                <p className="text-xs italic text-caoba mt-1">{opcion.maya}</p>
               )}
             </button>
           ))}

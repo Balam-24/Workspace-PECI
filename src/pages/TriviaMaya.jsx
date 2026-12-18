@@ -125,7 +125,6 @@ function TriviaMaya({ reiniciar }) {
         maya="Ts'o'ok le trivia maaya"
         puntos={puntaje}
         porcentaje={porcentaje}
-        icono="🗣️"
         reflexion={(p) =>
           p >= 80
             ? "¡Eres un experto en lengua maya! Cada palabra que aprendes ayuda a mantener viva esta lengua milenaria."
@@ -135,24 +134,24 @@ function TriviaMaya({ reiniciar }) {
         }
         reflexionMaya="Le maaya t'aan ku kuxtal yéetel to'one'ex — La lengua maya vive con nosotros"
         onReiniciar={reiniciar}
-        enlaces={[{ to: "/lengua-maya/palabras", texto: "Aprende Palabras 🔤" }, { to: "/lengua-maya", texto: "Volver" }]}
+        enlaces={[{ to: "/lengua-maya/palabras", texto: "Aprende Palabras" }, { to: "/lengua-maya", texto: "Volver" }]}
       />
     );
   }
 
   return (
     <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/lengua-maya" titulo="🧠 Trivia Maya" maya="Trivia Maaya" />
+      <Encabezado tema={tema} volver="/lengua-maya" titulo="Trivia Maya" maya="Trivia Maaya" />
       <Marcador tema={tema} puntos={puntaje} avance={actual / preguntasMezcladas.length} contador={`${actual + 1}/${preguntasMezcladas.length}`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
         {/* Pregunta */}
-        <div className="bg-white rounded-[35px] shadow-2xl p-8 mb-6 w-full text-center">
+        <div className="bg-white rounded-2xl border-2 border-hilo p-8 mb-6 w-full text-center">
           <div className="text-7xl mb-4">{pregunta.emoji}</div>
-          <p className="text-xs text-gray-400 mb-1">{actual + 1} / {preguntasMezcladas.length}</p>
-          <h2 className="text-2xl font-bold text-gray-800 mb-1">{pregunta.pregunta}</h2>
-          <p className="italic text-[#A98467] text-sm">{pregunta.maya}</p>
+          <p className="text-xs text-tinta mb-1">{actual + 1} / {preguntasMezcladas.length}</p>
+          <h2 className="text-2xl font-bold text-hilo mb-1">{pregunta.pregunta}</h2>
+          <p className="italic text-caoba text-sm">{pregunta.maya}</p>
         </div>
 
         {/* Opciones */}
@@ -163,12 +162,12 @@ function TriviaMaya({ reiniciar }) {
               onClick={() => responder(index)}
               className={`p-5 rounded-2xl font-bold text-lg border-2 transition duration-200
                 ${seleccion === null
-                  ? "bg-white border-purple-200 hover:bg-purple-50 hover:scale-105"
+                  ? "bg-white border-hilo/40 hover:border-hilo hover:bg-(--hilo)/5"
                   : index === pregunta.correcta
                     ? "bg-green-100 border-green-500 text-green-800"
                     : seleccion === index
                       ? "bg-red-100 border-red-400 text-red-700"
-                      : "bg-gray-50 border-gray-200 opacity-50"}
+                      : "bg-piedra-clara border-hilo/20 opacity-50"}
               `}
             >
               {opcion}

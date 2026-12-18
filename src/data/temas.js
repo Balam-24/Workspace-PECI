@@ -1,89 +1,24 @@
-// Colores de cada sección. Las clases van completas para que Tailwind las encuentre.
-// La Fase 3 (identidad visual) reemplazará estos valores por los tokens nuevos.
-
-export const temas = {
-  ambiente: {
-    pagina: "bg-gradient-to-br from-[#DDE5D0] to-[#c5d4b5]",
-    hero: "bg-gradient-to-br from-[#1E3D32] to-[#2C5F4D]",
-    barra: "bg-[#1E3D32]",
-    ola: "#1E3D32",
-    claro: "text-green-300",
-    suave: "text-green-100",
-    titulo: "text-green-800",
-    caja: "bg-green-50 border-green-200",
-    puntos: "text-green-700",
-    relleno: "bg-green-500",
-    boton: "bg-[#2C5F4D]",
-    secundario: "bg-green-100 text-green-800",
-  },
-  cenote: {
-    pagina: "bg-[#BBDEFB]",
-    hero: "bg-gradient-to-br from-[#0D47A1] to-[#1565C0]",
-    barra: "bg-[#0A3270]",
-    ola: "#0D47A1",
-    claro: "text-blue-100",
-    suave: "text-blue-50",
-    titulo: "text-blue-800",
-    caja: "bg-blue-50 border-blue-200",
-    puntos: "text-blue-700",
-    relleno: "bg-blue-500",
-    boton: "bg-[#0D47A1]",
-    secundario: "bg-blue-100 text-blue-800",
-  },
-  selva: {
-    pagina: "bg-[#E8F5E9]",
-    hero: "bg-gradient-to-br from-[#1B5E20] to-[#2E7D32]",
-    barra: "bg-[#1B5E20]",
-    ola: "#1B5E20",
-    claro: "text-green-100",
-    suave: "text-green-50",
-    titulo: "text-green-800",
-    caja: "bg-green-50 border-green-200",
-    puntos: "text-green-700",
-    relleno: "bg-green-500",
-    boton: "bg-[#1B5E20]",
-    secundario: "bg-green-100 text-green-800",
-  },
-  milpa: {
-    pagina: "bg-[#FFF9E6]",
-    hero: "bg-gradient-to-br from-[#854F0B] to-[#E9C46A]",
-    barra: "bg-[#854F0B]",
-    ola: "#854F0B",
-    claro: "text-yellow-100",
-    suave: "text-yellow-50",
-    titulo: "text-yellow-800",
-    caja: "bg-yellow-50 border-yellow-200",
-    puntos: "text-yellow-700",
-    relleno: "bg-yellow-500",
-    boton: "bg-yellow-700",
-    secundario: "bg-yellow-100 text-yellow-800",
-  },
-  plantas: {
-    pagina: "bg-[#2C5F4D]",
-    hero: "bg-gradient-to-br from-[#0F6E56] to-[#1D9E75]",
-    barra: "bg-[#0F6E56]",
-    ola: "#0F6E56",
-    claro: "text-green-100",
-    suave: "text-green-50",
-    titulo: "text-green-800",
-    caja: "bg-green-50 border-green-200",
-    puntos: "text-green-700",
-    relleno: "bg-green-500",
-    boton: "bg-green-700",
-    secundario: "bg-green-100 text-green-800",
-  },
-  lengua: {
-    pagina: "bg-[#F3E5F5]",
-    hero: "bg-gradient-to-br from-[#6A2F8C] to-[#9B59B6]",
-    barra: "bg-[#4A235A]",
-    ola: "#4A235A",
-    claro: "text-purple-100",
-    suave: "text-purple-50",
-    titulo: "text-purple-800",
-    caja: "bg-purple-50 border-purple-200",
-    puntos: "text-purple-700",
-    relleno: "bg-purple-500",
-    boton: "bg-[#6A2F8C]",
-    secundario: "bg-purple-100 text-purple-800",
-  },
+// Estilos por sección. Todas comparten las mismas clases: lo que cambia son las variables
+// --hilo, --sobre-hilo y --fondo, definidas en index.css (.tema-cenote, .tema-milpa, ...).
+// El texto nunca va en el color del hilo: los hilos son claros y no se leerían sobre blanco.
+const tema = (nombre) => {
+  const hilo = `tema-${nombre}`;
+  return {
+    hilo,
+    pagina: `${hilo} bg-(--fondo) text-hilo`,
+    hero: `${hilo} bg-(--hilo) text-(--sobre-hilo)`,
+    barra: `${hilo} bg-hilo`,
+    claro: "text-(--sobre-hilo)/80",
+    suave: "text-(--sobre-hilo)",
+    titulo: "text-hilo",
+    caja: "bg-white border-hilo",
+    puntos: "text-hilo",
+    relleno: "bg-(--hilo)",
+    boton: "bg-ocre text-hilo border-2 border-hilo",
+    secundario: "bg-white border-2 border-hilo text-hilo",
+  };
 };
+
+export const temas = Object.fromEntries(
+  ["ambiente", "cenote", "selva", "milpa", "plantas", "lengua"].map((n) => [n, tema(n)])
+);

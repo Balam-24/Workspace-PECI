@@ -3,6 +3,7 @@ import { barajar } from "../lib/azar";
 import { conReinicio } from "../lib/conReinicio";
 import { temas } from "../data/temas";
 import Encabezado from "../components/juego/Encabezado";
+import Motivo from "../components/bordado/Motivo";
 import Marcador from "../components/juego/Marcador";
 import PantallaFinal from "../components/juego/PantallaFinal";
 import { palabras } from "../data/vocabulario";
@@ -12,24 +13,11 @@ const pares = palabras(
   "Sol", "Luna", "Tortuga", "Flor", "Jaguar",
 );
 
-const colores = [
-  "bg-blue-100 border-blue-400",
-  "bg-green-100 border-green-400",
-  "bg-yellow-100 border-yellow-400",
-  "bg-purple-100 border-purple-400",
-  "bg-pink-100 border-pink-400",
-  "bg-orange-100 border-orange-400",
-  "bg-teal-100 border-teal-400",
-  "bg-red-100 border-red-400",
-  "bg-indigo-100 border-indigo-400",
-  "bg-lime-100 border-lime-400",
-];
-
 function generarCartas() {
   const cartas = [];
   pares.forEach((par, i) => {
-    cartas.push({ id: `es-${i}`, texto: par.es, emoji: par.emoji, grupo: i, tipo: "es", color: colores[i] });
-    cartas.push({ id: `maya-${i}`, texto: par.maya, emoji: par.emoji, grupo: i, tipo: "maya", color: colores[i] });
+    cartas.push({ id: `es-${i}`, texto: par.es, emoji: par.emoji, grupo: i, tipo: "es" });
+    cartas.push({ id: `maya-${i}`, texto: par.maya, emoji: par.emoji, grupo: i, tipo: "maya" });
   });
   return barajar(cartas);
 }
@@ -87,13 +75,12 @@ function MemoramaCenote({ reiniciar }) {
         maya="Ts'o'ok le báaxal — ¡Terminaste!"
         resultado={
           <>
-            <p className="text-3xl font-bold text-blue-700">{intentos} intentos</p>
-            <p className="text-gray-500 mt-1">
-              {intentos <= 12 ? "¡Memoria increíble! 🧠" : intentos <= 18 ? "¡Muy bien! 👍" : "¡Sigue practicando! 💪"}
+            <p className="text-3xl font-bold text-hilo">{intentos} intentos</p>
+            <p className="text-tinta mt-1">
+              {intentos <= 12 ? "¡Memoria increíble!" : intentos <= 18 ? "¡Muy bien!" : "¡Sigue practicando!"}
             </p>
           </>
         }
-        icono="🌊"
         reflexion="Conocer las palabras mayas nos conecta con la sabiduría de nuestros ancestros. El idioma maya lleva miles de años describiendo el mundo natural que nos rodea."
         reflexionMaya="Le maaya t'aan ku ts'aik k'aaba' ti' le yok'ol kab — La lengua maya le da nombre al mundo"
         onReiniciar={reiniciar}
@@ -104,11 +91,11 @@ function MemoramaCenote({ reiniciar }) {
 
   return (
     <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/game/cenote" titulo="🃏 Memorama del Cenote" maya="Memorama ts'ono'ot">
-        <p className="text-blue-50 text-sm">Une cada palabra en español con su par en maya</p>
-        <p className="italic text-blue-200 text-xs mt-1">Ts'aik u k'aaba' español yéetel u k'aaba' maya</p>
+      <Encabezado tema={tema} volver="/game/cenote" titulo="Memorama del Cenote" maya="Memorama ts'ono'ot">
+        <p className="text-sm">Une cada palabra en español con su par en maya</p>
+        <p lang="yua" className="italic text-xs mt-1">Ts'aik u k'aaba' español yéetel u k'aaba' maya</p>
       </Encabezado>
-      <Marcador tema={tema} etiqueta={`🧠 ${intentos} intentos`} contador={`${encontradas.length}/${pares.length} pares`} />
+      <Marcador tema={tema} etiqueta={`${intentos} intentos`} contador={`${encontradas.length}/${pares.length} pares`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-3xl">
 
@@ -118,35 +105,34 @@ function MemoramaCenote({ reiniciar }) {
               key={carta.id}
               onClick={() => voltear(carta)}
               aria-label={estaVolteada(carta) ? `${carta.texto} (${carta.tipo === "es" ? "español" : "maya"})` : "Carta boca abajo"}
-              className={`h-28 rounded-2xl border-2 flex flex-col items-center justify-center cursor-pointer
-                font-bold text-center px-2 transition duration-300 shadow-lg
+              className={`h-28 rounded-xl border-2 border-hilo flex flex-col items-center justify-center
+                font-bold text-center px-2 transition duration-300
                 ${estaVolteada(carta)
                   ? estaEncontrada(carta)
-                    ? `${carta.color} scale-95 opacity-80 shadow-none`
-                    : `${carta.color} scale-105 shadow-xl`
-                  : "hover:scale-105 hover:shadow-xl"
+                    ? "bg-ocre-claro text-tinta"
+                    : "bg-white -translate-y-1"
+                  : "bg-(--hilo) hover:-translate-y-1"
                 }
               `}
-              style={!estaVolteada(carta) ? {background: "linear-gradient(135deg, #0D47A1, #1565C0)", borderColor: "#0A3270"} : {}}
             >
               {estaVolteada(carta) ? (
                 <>
                   <span className="text-2xl mb-1">{carta.emoji}</span>
-                  <span className={`text-sm font-bold ${estaEncontrada(carta) ? "text-gray-500" : "text-gray-800"}`}>
+                  <span className={`text-sm font-bold ${estaEncontrada(carta) ? "text-tinta" : "text-hilo"}`}>
                     {carta.texto}
                   </span>
-                  <span className="text-xs text-gray-400 mt-1">
+                  <span className="text-xs text-tinta mt-1">
                     {carta.tipo === "es" ? "Español" : "Maya"}
                   </span>
                 </>
               ) : (
-                <span className="text-3xl">🌊</span>
+                <Motivo nombre="gota" color="var(--sobre-hilo)" tamano={40} />
               )}
             </button>
           ))}
         </div>
 
-        <p className="mt-8 text-blue-900 font-bold text-lg">
+        <p className="mt-8 text-hilo font-bold text-lg">
           {encontradas.length} / {pares.length} pares encontrados
         </p>
       </div>

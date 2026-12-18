@@ -1,60 +1,83 @@
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/400-italic.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
 @import "tailwindcss";
 
-/* Jaguar flotando */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-18px); }
+/* Identidad: verde selva y piedra caliza de los edificios Puuc (Uxmal, Kabah, Labná),
+   con los colores de la pintura mural maya para cada sección y los motivos del hipil.
+   El maya siempre va en café caoba (u ocre cuando está sobre verde). */
+@theme {
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-titulo: "Bricolage Grotesque Variable", "Atkinson Hyperlegible", sans-serif;
+
+  --color-selva: #2c5f4d;
+  --color-selva-oscura: #1e3d32;
+  --color-piedra: #f2e6cf;
+  --color-piedra-clara: #fbf6ec;
+  --color-manta: #ffffff;
+  --color-hilo: #1e3d32;
+  --color-tinta: #4b5e55;
+
+  --color-caoba: #8a4b2a;
+  --color-ocre: #e3a21a;
+  --color-ocre-claro: #fbf0d4;
+  --color-azul-maya: #176c8a;
+  --color-jade: #256f50;
 }
 
-/* Burbuja de mensaje aparece */
-@keyframes popIn {
-  0%   { transform: scale(0); opacity: 0; }
-  80%  { transform: scale(1.08); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
+/* Cada sección define su color (--hilo), el color del texto encima (--sobre-hilo)
+   y el fondo de sus juegos (--fondo). */
+.tema-ambiente,
+.tema-selva,
+.tema-plantas { --hilo: var(--color-jade); --sobre-hilo: var(--color-piedra); --fondo: var(--color-piedra); }
+.tema-cenote { --hilo: var(--color-azul-maya); --sobre-hilo: var(--color-piedra); --fondo: var(--color-piedra); }
+.tema-milpa { --hilo: var(--color-ocre); --sobre-hilo: var(--color-selva-oscura); --fondo: var(--color-piedra); }
+.tema-lengua { --hilo: var(--color-caoba); --sobre-hilo: var(--color-piedra); --fondo: var(--color-piedra); }
+
+@layer base {
+  body {
+    background: var(--color-piedra);
+    color: var(--color-hilo);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-titulo);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ocre);
+    outline-offset: 2px;
+  }
 }
 
-/* Título entra desde abajo */
-@keyframes slideUp {
-  0%   { transform: translateY(40px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
+/* Botón principal: ocre con borde verde oscuro; se hunde al tocarlo. */
+@layer components {
+  .boton {
+    display: inline-block;
+    text-align: center;
+    background: var(--color-ocre);
+    color: var(--color-hilo);
+    border: 2.5px solid var(--color-hilo);
+    border-radius: 0.875rem;
+    padding: 0.75rem 1.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 0 var(--color-hilo);
+    transition: transform 80ms, box-shadow 80ms;
+  }
+  .boton:active { transform: translateY(4px); box-shadow: 0 0 0 var(--color-hilo); }
+  .boton-blanco { background: var(--color-piedra-clara); }
 }
 
-/* Botón pulsa */
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50%       { transform: scale(1.06); }
+/* El único momento animado: la franja se borda puntada por puntada al terminar un juego. */
+@keyframes puntada {
+  from { opacity: 0; transform: scale(0.2); }
+  to   { opacity: 1; transform: scale(1); }
 }
-
-/* Estrellas/decoraciones giran lento */
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+.puntada {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: puntada 0.25s ease-out both;
 }
-
-/* Tarjetas entran una por una */
-@keyframes fadeInUp {
-  0%   { transform: translateY(30px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-
-.jaguar-float    { animation: float 3s ease-in-out infinite; }
-.pop-in          { animation: popIn 0.5s ease-out 1.5s both; }
-.slide-up        { animation: slideUp 0.8s ease-out both; }
-.pulse-btn       { animation: pulse 2s ease-in-out infinite; }
-.spin-slow       { animation: spinSlow 12s linear infinite; }
-.fade-in-up-1    { animation: fadeInUp 0.6s ease-out 0.2s both; }
-.fade-in-up-2    { animation: fadeInUp 0.6s ease-out 0.4s both; }
-.fade-in-up-3    { animation: fadeInUp 0.6s ease-out 0.6s both; }
-
-@keyframes floatParticle {
-  0%   { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
-  50%  { transform: translateY(-20px) rotate(180deg); opacity: 0.3; }
-  100% { transform: translateY(0px) rotate(360deg); opacity: 0.6; }
-}
-
-.particle {
-  position: fixed;
-  pointer-events: none;
-  z-index: 0;
-  animation: floatParticle ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .puntada { animation: none; }
 }

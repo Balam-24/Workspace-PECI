@@ -68,34 +68,34 @@ function MapaSelva({ reiniciar }) {
   if (fase === "aprender") {
     return (
       <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-        <Encabezado tema={tema} volver="/game/arbol" titulo="📚 Aprende los Árboles" maya="Ka'ansaj le che'ob maya">
-          <p className="text-green-50 text-sm">Estudia los nombres en maya antes de jugar</p>
+        <Encabezado tema={tema} volver="/game/arbol" titulo="Aprende los Árboles" maya="Ka'ansaj le che'ob maya">
+          <p className="text-sm">Estudia los nombres en maya antes de jugar</p>
         </Encabezado>
 
         <div className="p-6 w-full max-w-3xl">
-          <p className="text-center text-green-800 font-bold text-lg mb-2">
+          <p className="text-center text-hilo font-bold text-lg mb-2">
             Memoriza estos árboles y sus nombres en maya
           </p>
-          <p className="text-center italic text-[#A98467] text-sm mb-8">
+          <p className="text-center italic text-caoba text-sm mb-8">
             Na'atik le che'ob yéetel u k'aaba' maya
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             {arboles.map((a, i) => (
-              <div key={i} className="bg-white rounded-2xl p-4 text-center shadow-lg border-2 border-green-200">
+              <div key={i} className="bg-white rounded-2xl p-4 text-center border-2 border-green-200">
                 <div className="text-4xl mb-2">{a.emoji}</div>
-                <p className="font-bold text-gray-800 text-sm">{a.es}</p>
-                <p className="text-lg font-bold text-green-700 mt-1">{a.maya}</p>
-                <p className="text-xs italic text-[#A98467] mt-1">{a.dato}</p>
+                <p className="font-bold text-hilo text-sm">{a.es}</p>
+                <p className="text-lg font-bold text-caoba mt-1" lang="yua">{a.maya}</p>
+                <p className="text-xs text-tinta mt-1">{a.dato}</p>
               </div>
             ))}
           </div>
 
           <button
             onClick={() => setFase("jugar")}
-            className="w-full bg-green-700 text-white py-4 rounded-2xl font-bold text-xl hover:scale-105 transition shadow-lg"
+            className="w-full bg-green-700 text-white py-4 rounded-2xl font-bold text-xl transition"
           >
-            ¡Ya lo sé, a jugar! 🎯
+            ¡Ya lo sé, a jugar!
           </button>
         </div>
       </main>
@@ -111,7 +111,6 @@ function MapaSelva({ reiniciar }) {
         maya="Ts'o'ok le báaxal"
         puntos={puntaje}
         porcentaje={porcentaje}
-        icono="🌳"
         reflexion={(p) =>
           p >= 80
             ? "¡Excelente! Conoces los nombres mayas de los árboles. Cada palabra maya que aprendes ayuda a mantener viva esta lengua milenaria."
@@ -122,7 +121,7 @@ function MapaSelva({ reiniciar }) {
         reflexionMaya="Le che'ob maya u k'aaba' ku kuxtal ich k t'aan — Los árboles mayas viven en nuestra lengua"
         onReiniciar={reiniciar}
         enlaces={[
-          { to: "/game/arbol/trivia", texto: "Jugar Trivia ❓" },
+          { to: "/game/arbol/trivia", texto: "Jugar Trivia" },
           { to: "/game/arbol", texto: "Volver" },
         ]}
       />
@@ -132,7 +131,7 @@ function MapaSelva({ reiniciar }) {
   // PANTALLA JUEGO
   return (
     <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/game/arbol" titulo="🔤 Completa en Maya" maya="Ts'o'ok u k'aaba' maya" />
+      <Encabezado tema={tema} volver="/game/arbol" titulo="Completa en Maya" maya="Ts'o'ok u k'aaba' maya" />
       <Marcador
         tema={tema}
         puntos={puntaje}
@@ -143,13 +142,13 @@ function MapaSelva({ reiniciar }) {
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
         {/* Tarjeta árbol */}
-        <div className={`bg-white rounded-[35px] shadow-2xl p-8 mb-6 w-full text-center transition duration-300
+        <div className={`bg-white rounded-2xl p-8 mb-6 w-full text-center transition duration-300
           ${feedback === "correcto" ? "bg-green-50 border-2 border-green-400" : ""}
           ${feedback === "incorrecto" ? "bg-red-50 border-2 border-red-400" : ""}
         `}>
           <div className="text-7xl mb-4">{arbol.emoji}</div>
-          <h2 className="text-3xl font-bold text-gray-800 mb-1">{arbol.es}</h2>
-          <p className="text-gray-500 text-sm mb-6 italic">{arbol.dato}</p>
+          <h2 className="text-3xl font-bold text-hilo mb-1">{arbol.es}</h2>
+          <p className="text-tinta text-sm mb-6 italic">{arbol.dato}</p>
 
           {/* Espacios para letras */}
           <div className="flex gap-2 justify-center flex-wrap mb-4">
@@ -161,7 +160,7 @@ function MapaSelva({ reiniciar }) {
                     ? feedback === "correcto" ? "text-green-600 border-green-400"
                     : feedback === "incorrecto" ? "text-red-600 border-red-400"
                     : "text-green-800 border-green-600"
-                    : "border-gray-300 text-transparent"}
+                    : "border-hilo/30 text-transparent"}
                 `}
               >
                 {letrasElegidas[i] || "_"}
@@ -179,10 +178,10 @@ function MapaSelva({ reiniciar }) {
         </div>
 
         {/* Instrucción */}
-        <p className="text-green-800 font-bold mb-1 text-center">
+        <p className="text-hilo font-bold mb-1 text-center">
           ¿Cómo se dice en maya?
         </p>
-        <p className="italic text-[#A98467] text-sm mb-5 text-center">
+        <p className="italic text-caoba text-sm mb-5 text-center">
           Bix u k'aaba' ti' maaya?
         </p>
 
@@ -193,7 +192,7 @@ function MapaSelva({ reiniciar }) {
               key={i}
               onClick={() => elegirLetra(letra)}
               disabled={!!feedback}
-              className="w-12 h-12 bg-white border-2 border-green-300 rounded-xl font-bold text-lg text-green-800 hover:bg-green-50 hover:scale-110 transition duration-200 shadow"
+              className="w-12 h-12 bg-white border-2 border-hilo/40 rounded-xl font-bold text-lg hover:border-hilo transition duration-200"
             >
               {letra}
             </button>
@@ -204,7 +203,7 @@ function MapaSelva({ reiniciar }) {
         {letrasElegidas.length > 0 && !feedback && (
           <button
             onClick={borrarUltima}
-            className="bg-red-100 text-red-700 px-6 py-2 rounded-2xl font-bold hover:scale-105 transition"
+            className="bg-red-100 text-red-700 px-6 py-2 rounded-2xl font-bold transition"
           >
             ⬅️ Borrar última
           </button>
@@ -215,7 +214,7 @@ function MapaSelva({ reiniciar }) {
           onClick={() => setFase("aprender")}
           className="mt-4 text-green-700 text-sm font-medium hover:underline"
         >
-          📚 Ver lista de árboles
+          Ver lista de árboles
         </button>
       </div>
     </main>

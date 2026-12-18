@@ -35,29 +35,29 @@ export default function MenuFlotante() {
   return (
     <>
       {abierto && (
-        <div className="fixed bottom-24 right-4 z-50 w-80 md:w-96 bg-white rounded-[25px] shadow-2xl border-2 border-[#E9C46A] overflow-hidden">
-          <div className="bg-gradient-to-r from-[#1E3D32] to-[#2C5F4D] px-4 py-3 flex justify-between items-center">
+        <div className="fixed bottom-24 right-4 z-50 w-80 md:w-96 bg-white rounded-2xl border-2 border-ocre overflow-hidden">
+          <div className="bg-hilo px-4 py-3 flex justify-between items-center">
             <div className="flex items-center gap-2">
               <span className="text-2xl">🐆</span>
               <div>
                 <p className="text-white font-bold text-sm">MayaPlay</p>
-                <p className="text-green-300 text-xs italic">Ko'ox kanik — Vamos a aprender</p>
+                <p className="text-ocre text-xs italic">Ko'ox kanik — Vamos a aprender</p>
               </div>
             </div>
             <button onClick={() => setAbierto(false)} className="text-white text-xl font-bold hover:text-red-300 transition">✕</button>
           </div>
 
-          <div className="flex border-b border-gray-200">
+          <div className="flex border-b border-hilo/20">
             {[
-              { id: "juegos", label: "🎮 Juegos" },
-              { id: "ia", label: "🤖 IA Maya" },
-              { id: "maya", label: "📖 Lectura" },
+              { id: "juegos", label: "Juegos" },
+              { id: "ia", label: "IA Maya" },
+              { id: "maya", label: "Lectura" },
             ].map(t => (
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
                 className={`flex-1 py-2 text-xs font-bold transition ${
-                  tab === t.id ? "bg-[#E9C46A] text-[#1E3D32]" : "bg-gray-50 text-gray-500 hover:bg-gray-100"
+                  tab === t.id ? "bg-ocre text-hilo" : "bg-piedra-clara text-tinta hover:bg-piedra"
                 }`}
               >
                 {t.label}
@@ -73,10 +73,10 @@ export default function MenuFlotante() {
                     key={i}
                     to={j.ruta}
                     onClick={() => setAbierto(false)}
-                    className="bg-[#F4F0E6] rounded-2xl p-3 text-center hover:bg-[#E9C46A] hover:scale-105 transition duration-200 shadow"
+                    className="bg-piedra rounded-2xl p-3 text-center hover:bg-ocre transition duration-200"
                   >
                     <div className="text-3xl mb-1">{j.emoji}</div>
-                    <p className="text-xs font-bold text-[#1E3D32]">{j.nombre}</p>
+                    <p className="text-xs font-bold text-hilo">{j.nombre}</p>
                   </Link>
                 ))}
               </div>
@@ -89,8 +89,8 @@ export default function MenuFlotante() {
                     <div key={i} className={`flex ${m.rol === "usuario" ? "justify-end" : "justify-start"}`}>
                       <div className={`max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
                         m.rol === "usuario"
-                          ? "bg-[#2C5F4D] text-white rounded-br-none"
-                          : "bg-[#F4F0E6] text-gray-800 rounded-bl-none"
+                          ? "bg-jade text-white rounded-br-none"
+                          : "bg-piedra text-hilo rounded-bl-none"
                       }`}>
                         {m.rol === "asistente" && <span className="mr-1">🐆</span>}
                         {m.texto}
@@ -104,11 +104,11 @@ export default function MenuFlotante() {
                     onChange={e => setInput(e.target.value)}
                     onKeyDown={e => e.key === "Enter" && enviar()}
                     placeholder="Pregunta algo en maya..."
-                    className="flex-1 text-xs border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:border-[#2C5F4D]"
+                    className="flex-1 text-xs border border-hilo/20 rounded-xl px-3 py-2 focus:outline-none focus:border-jade"
                   />
                   <button
                     onClick={enviar}
-                    className="bg-[#2C5F4D] text-white px-3 py-2 rounded-xl text-xs font-bold hover:bg-[#1E3D32] transition"
+                    className="bg-jade text-white px-3 py-2 rounded-xl text-xs font-bold hover:bg-hilo transition"
                   >
                     ➤
                   </button>
@@ -118,19 +118,19 @@ export default function MenuFlotante() {
 
             {tab === "maya" && (
               <div className="p-4 space-y-2">
-                <p className="text-xs text-gray-500 italic text-center mb-3">Toca una palabra para escucharla</p>
+                <p className="text-xs text-tinta italic text-center mb-3">Toca una palabra para escucharla</p>
                 {lecturaMaya.map((p, i) => (
                   <button
                     key={i}
                     onClick={() => pronunciar(p.maya)}
-                    className="w-full flex justify-between items-center bg-[#F4F0E6] rounded-2xl px-4 py-2 hover:bg-[#E9C46A] transition duration-200"
+                    className="w-full flex justify-between items-center bg-piedra rounded-2xl px-4 py-2 hover:bg-ocre transition duration-200"
                   >
                     <div className="text-left">
-                      <p className="text-sm font-bold text-[#1E3D32]">{p.maya}</p>
-                      <p className="text-xs text-[#A98467] italic">{p.pronunciacion}</p>
+                      <p className="text-sm font-bold text-hilo">{p.maya}</p>
+                      <p className="text-xs text-caoba italic">{p.pronunciacion}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-gray-500">{p.es}</p>
+                      <p className="text-xs text-tinta">{p.es}</p>
                       <span className="text-lg">🔊</span>
                     </div>
                   </button>
@@ -143,7 +143,7 @@ export default function MenuFlotante() {
 
       <button
         onClick={() => setAbierto(!abierto)}
-        className="fixed bottom-4 right-4 z-50 w-16 h-16 bg-gradient-to-br from-[#2C5F4D] to-[#1E3D32] rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition duration-300 border-4 border-[#E9C46A]"
+        className="fixed bottom-4 right-4 z-50 w-16 h-16 bg-hilo rounded-full flex items-center justify-center transition duration-300 border-4 border-ocre"
       >
         <span className="text-3xl">{abierto ? "✕" : "🐆"}</span>
       </button>

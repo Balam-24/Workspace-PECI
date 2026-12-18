@@ -55,7 +55,6 @@ function SalvaElCenote({ reiniciar }) {
         maya="Ts'o'ok le báaxal"
         puntos={puntaje}
         porcentaje={porcentaje}
-        icono="💧"
         reflexion={(p) =>
           p >= 80
             ? "¡Eres un guardián del cenote! Los cenotes son el corazón del mundo maya. Cada acción que tomamos cerca de ellos puede protegerlos o dañarlos para siempre."
@@ -66,7 +65,7 @@ function SalvaElCenote({ reiniciar }) {
         reflexionMaya="Le ts'ono'ot u puksi'ik'al u lu'um maya — El cenote es el corazón de la tierra maya"
         onReiniciar={reiniciar}
         enlaces={[
-          { to: "/game/cenote/memorama", texto: "Jugar Memorama 🃏" },
+          { to: "/game/cenote/memorama", texto: "Jugar Memorama" },
           { to: "/game/cenote", texto: "Volver" },
         ]}
       />
@@ -75,7 +74,7 @@ function SalvaElCenote({ reiniciar }) {
 
   return (
     <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/game/cenote" titulo="💧 Salva el Cenote" maya="Taakpajal le ts'ono'ot" />
+      <Encabezado tema={tema} volver="/game/cenote" titulo="Salva el Cenote" maya="Taakpajal le ts'ono'ot" />
       <Marcador
         tema={tema}
         puntos={puntaje}
@@ -84,7 +83,7 @@ function SalvaElCenote({ reiniciar }) {
       />
 
       <div className="p-6 flex flex-col items-center w-full max-w-3xl">
-        <p className="text-blue-900 font-bold mb-8 text-center text-lg">
+        <p className="text-hilo font-bold mb-8 text-center text-lg">
           {elegida
             ? `Ahora toca el lado donde va: “${elegida.texto}”`
             : "Toca una acción y luego el lado donde va"}
@@ -97,7 +96,7 @@ function SalvaElCenote({ reiniciar }) {
               onClick={() => colocar(lado.tipo)}
               disabled={!elegida}
               className={`min-h-[220px] rounded-3xl border-4 border-dashed p-4 text-left transition duration-300 ${lado.caja}
-                ${elegida ? "scale-[1.02] shadow-xl cursor-pointer" : "cursor-default"}`}
+                ${elegida ? "scale-[1.02] cursor-pointer" : "cursor-default"}`}
             >
               <span className={`block text-xl font-bold text-center mb-1 ${lado.texto}`}>{lado.titulo}</span>
               <span className={`block text-xs italic text-center mb-4 ${lado.texto}`}>{lado.maya}</span>
@@ -124,18 +123,18 @@ function SalvaElCenote({ reiniciar }) {
           </p>
         )}
 
-        <p className="text-blue-900 font-bold mb-4 text-center">Acciones para clasificar:</p>
+        <p className="text-hilo font-bold mb-4 text-center">Acciones para clasificar:</p>
         <div className="flex flex-wrap gap-4 justify-center">
           {pendientes.map((accion) => (
             <button
               key={accion.id}
               onClick={() => setElegida(accion)}
               aria-pressed={elegida?.id === accion.id}
-              className={`bg-white rounded-2xl px-5 py-4 shadow-lg transition duration-200 text-center max-w-[180px] border-2
-                ${elegida?.id === accion.id ? "border-blue-600 ring-4 ring-blue-300 scale-105" : "border-blue-200 hover:scale-105"}`}
+              className={`bg-white rounded-2xl px-5 py-4 transition duration-200 text-center max-w-[180px] border-2
+                ${elegida?.id === accion.id ? "border-hilo ring-4 ring-ocre scale-105" : "border-hilo/30"}`}
             >
-              <span className="block font-bold text-gray-800 text-sm">{accion.texto}</span>
-              <span className="block text-xs italic text-[#A98467] mt-1">{accion.maya}</span>
+              <span className="block font-bold text-hilo text-sm">{accion.texto}</span>
+              <span className="block text-xs italic text-caoba mt-1">{accion.maya}</span>
             </button>
           ))}
         </div>

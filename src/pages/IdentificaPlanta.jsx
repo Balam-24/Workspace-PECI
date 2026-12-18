@@ -53,7 +53,6 @@ function IdentificaPlanta({ reiniciar }) {
         maya="Ts'o'ok le báaxal"
         puntos={puntaje}
         porcentaje={porcentaje}
-        icono="🌿"
         reflexion={(p) =>
           p >= 80
             ? "¡Reconoces muy bien las plantas! Pregunta en tu casa cuáles de ellas crecen en tu solar."
@@ -63,32 +62,31 @@ function IdentificaPlanta({ reiniciar }) {
         }
         reflexionMaya="Le paak'al ts'aak maya u yuum u na'atil k nool — Las plantas medicinales son la sabiduría de nuestros abuelos"
         onReiniciar={reiniciar}
-        enlaces={[{ to: "/saberes/plantas/explora", texto: "Explorar plantas 📖" }, { to: "/saberes/plantas", texto: "Volver" }]}
+        enlaces={[{ to: "/saberes/plantas/explora", texto: "Explorar plantas" }, { to: "/saberes/plantas", texto: "Volver" }]}
       />
     );
   }
 
   return (
     <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/saberes/plantas" titulo="🔍 Identifica la Planta" maya="Na'at le paak'al ts'aak">
-        <p className="text-green-50 text-sm">Lee la pista y adivina de qué planta se trata.</p>
-        <p role="note" className="mt-4 bg-white/15 rounded-2xl px-4 py-3 text-white text-sm font-semibold">⚠️ {AVISO_PLANTAS}</p>
+      <Encabezado tema={tema} volver="/saberes/plantas" titulo="Identifica la Planta" maya="Na'at le paak'al ts'aak">
+        <p className="text-sm">Lee la pista y adivina de qué planta se trata.</p>
+        <p role="note" className="mt-4 bg-white text-hilo border-2 border-hilo rounded-xl px-4 py-3 text-sm font-bold">{AVISO_PLANTAS}</p>
       </Encabezado>
       <Marcador tema={tema} puntos={puntaje} avance={actual / casos_mezclados.length} contador={`${actual + 1}/${casos_mezclados.length}`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
         {/* Caso */}
-        <div className="bg-white rounded-[35px] shadow-2xl p-8 mb-6 w-full text-center">
-          <div className="text-7xl mb-4">🔍</div>
-          <p className="text-xl font-bold text-gray-800 mb-2">"{caso.pista}"</p>
+        <div className="bg-white rounded-2xl border-2 border-hilo p-8 mb-6 w-full text-center">
+          <p className="text-xl font-bold text-hilo mb-2">"{caso.pista}"</p>
 
           {seleccion && (
             <div className={`mt-4 p-4 rounded-2xl ${seleccion === caso.respuesta ? "bg-green-50 border-2 border-green-400" : "bg-red-50 border-2 border-red-400"}`}>
               <p className={`font-bold text-lg ${seleccion === caso.respuesta ? "text-green-700" : "text-red-600"}`}>
                 {seleccion === caso.respuesta ? "✅ ¡Correcto! — Jach ma'alob!" : `❌ Era: ${caso.respuesta} / ${caso.respuestaMaya}`}
               </p>
-              <p className="text-gray-600 text-sm mt-2">{caso.explicacion}</p>
+              <p className="text-tinta text-sm mt-2">{caso.explicacion}</p>
             </div>
           )}
         </div>
@@ -104,17 +102,17 @@ function IdentificaPlanta({ reiniciar }) {
               onClick={() => responder(opcion.nombre)}
               className={`p-5 rounded-2xl font-bold border-2 transition duration-200 text-center
                 ${seleccion === null
-                  ? "bg-white border-green-200 hover:bg-green-50 hover:scale-105"
+                  ? "bg-white border-hilo/40 hover:border-hilo hover:bg-(--hilo)/5"
                   : opcion.nombre === caso.respuesta
                     ? "bg-green-100 border-green-500 text-green-800"
                     : seleccion === opcion.nombre
                       ? "bg-red-100 border-red-400 text-red-700"
-                      : "bg-gray-50 border-gray-200 opacity-50"}
+                      : "bg-piedra-clara border-hilo/20 opacity-50"}
               `}
             >
               <div className="text-4xl mb-2">{opcion.emoji}</div>
-              <p className="text-sm font-bold text-gray-800">{opcion.nombre}</p>
-              <p className="text-xs italic text-[#A98467]">{opcion.maya}</p>
+              <p className="text-sm font-bold text-hilo">{opcion.nombre}</p>
+              <p className="text-xs italic text-caoba">{opcion.maya}</p>
             </button>
           ))}
         </div>

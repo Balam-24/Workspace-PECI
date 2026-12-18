@@ -36,10 +36,10 @@ const todasLasBasuras = [
 ];
 
 const contenedores = [
-  { tipo: "reciclable",   label: "Reciclable",   maya: "Páajtal u ts'o'ok", emoji: "♻️", color: "bg-blue-100 border-blue-400",   text: "text-blue-800",  glow: "hover:shadow-blue-300" },
-  { tipo: "organico",     label: "Orgánico",     maya: "Yéetel k'áax",      emoji: "🌱", color: "bg-green-100 border-green-400", text: "text-green-800", glow: "hover:shadow-green-300" },
-  { tipo: "noreciclable", label: "No reciclable",maya: "Ma' páajtal",       emoji: "🗑️", color: "bg-gray-100 border-gray-400",   text: "text-gray-800",  glow: "hover:shadow-gray-300" },
-  { tipo: "peligroso",    label: "Peligroso",    maya: "K'aas",             emoji: "☣️", color: "bg-red-100 border-red-400",     text: "text-red-800",   glow: "hover:shadow-red-300" },
+  { tipo: "reciclable",   label: "Reciclable",   maya: "Páajtal u ts'o'ok", emoji: "♻️", color: "bg-blue-100 border-blue-400",   text: "text-blue-800",  glow: "" },
+  { tipo: "organico",     label: "Orgánico",     maya: "Yéetel k'áax",      emoji: "🌱", color: "bg-green-100 border-green-400", text: "text-green-800", glow: "" },
+  { tipo: "noreciclable", label: "No reciclable",maya: "Ma' páajtal",       emoji: "🗑️", color: "bg-gray-100 border-gray-400",   text: "text-hilo",  glow: "" },
+  { tipo: "peligroso",    label: "Peligroso",    maya: "K'aas",             emoji: "☣️", color: "bg-red-100 border-red-400",     text: "text-red-800",   glow: "" },
 ];
 
 function ClasificaBasura({ reiniciar }) {
@@ -83,7 +83,6 @@ function ClasificaBasura({ reiniciar }) {
         maya="Ts'o'ok le báaxal"
         puntos={puntaje}
         porcentaje={porcentaje}
-        icono="🌿"
         reflexion={(p) =>
           p >= 80
             ? "¡Excelente! Clasificar la basura correctamente reduce la contaminación y protege los cenotes y la selva maya."
@@ -102,22 +101,21 @@ function ClasificaBasura({ reiniciar }) {
 
   return (
     <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/medio-ambiente" titulo="♻️ Clasifica la Basura" maya="Ts'o'ok u páajtal le basura" />
-      <Marcador tema={tema} puntos={puntaje} avance={actual / basuras.length} contador={`📦 ${actual + 1}/${basuras.length}`} />
+      <Encabezado tema={tema} volver="/medio-ambiente" titulo="Clasifica la Basura" maya="Ts'o'ok u páajtal le basura" />
+      <Marcador tema={tema} puntos={puntaje} avance={actual / basuras.length} contador={`${actual + 1}/${basuras.length}`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
         {/* Tarjeta del item */}
-        <div className={`bg-white rounded-[35px] shadow-2xl p-10 mb-6 text-center w-full transition-all duration-300
-          ${respuesta === "correcto" ? "bg-green-50 scale-105 shadow-green-200" : ""}
-          ${respuesta === "incorrecto" ? "bg-red-50 shadow-red-200" : ""}
+        <div className={`bg-white rounded-2xl border-2 border-hilo p-10 mb-6 text-center w-full transition-all duration-300
+          ${respuesta === "correcto" ? "bg-green-50 scale-105" : ""}
+          ${respuesta === "incorrecto" ? "bg-red-50" : ""}
           ${shake ? "animate-bounce" : ""}
           relative overflow-hidden
         `}>
-          <div className="absolute top-3 right-3 text-4xl opacity-10">🌿</div>
           <div className="text-9xl mb-4 drop-shadow">{item.emoji}</div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-1">{item.nombre}</h2>
-          <p className="italic text-[#A98467] text-sm">{item.maya}</p>
+          <h2 className="text-2xl font-bold text-hilo mb-1">{item.nombre}</h2>
+          <p className="italic text-caoba text-sm">{item.maya}</p>
           {respuesta && (
             <div className={`mt-4 text-2xl font-bold ${respuesta === "correcto" ? "text-green-600" : "text-red-500"}`}>
               {respuesta === "correcto" ? "✅ ¡Correcto!" : "❌ ¡Inténtalo!"}
@@ -126,8 +124,8 @@ function ClasificaBasura({ reiniciar }) {
         </div>
 
         {/* Instrucción */}
-        <p className="text-green-900 font-bold mb-5 text-center text-lg">
-          ¿Dónde va? <span className="italic text-[#A98467] font-normal">— Tu'ux ku bin?</span>
+        <p className="text-hilo font-bold mb-5 text-center text-lg">
+          ¿Dónde va? <span className="italic text-caoba font-normal">— Tu'ux ku bin?</span>
         </p>
 
         {/* Contenedores */}
@@ -136,7 +134,7 @@ function ClasificaBasura({ reiniciar }) {
             <button
               key={c.tipo}
               onClick={() => clasificar(c.tipo)}
-              className={`${c.color} ${c.text} ${c.glow} border-2 rounded-[25px] p-5 text-center font-bold hover:scale-105 transition duration-200 shadow-lg hover:shadow-xl`}
+              className={`${c.color} ${c.text} ${c.glow} border-2 rounded-2xl p-5 text-center font-bold transition duration-200`}
             >
               <div className="text-4xl mb-2">{c.emoji}</div>
               <div className="text-lg">{c.label}</div>

@@ -141,7 +141,6 @@ function AdivinaPlanta({ reiniciar }) {
         maya="Ts'o'ok le báaxal"
         puntos={puntaje}
         porcentaje={porcentaje}
-        icono="🌽"
         reflexion={(p) =>
           p >= 80
             ? "¡Excelente! La milpa maya es un sistema de cultivo sabio que ha alimentado a nuestro pueblo por miles de años."
@@ -158,26 +157,26 @@ function AdivinaPlanta({ reiniciar }) {
 
   return (
     <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/game/milpa" titulo="🎴 Adivina la Planta" maya="Na'at le paak'al" />
+      <Encabezado tema={tema} volver="/game/milpa" titulo="Adivina la Planta" maya="Na'at le paak'al" />
       <Marcador tema={tema} puntos={puntaje} avance={actual / plantasMezcladas.length} contador={`${actual + 1}/${plantasMezcladas.length}`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
         {/* Pistas */}
-        <div className="bg-white rounded-[35px] shadow-2xl p-8 mb-6 w-full">
-          <p className="text-center text-yellow-700 font-bold mb-4">
-            🔍 Pista {pistaActual + 1} de {planta.pistas.length}
+        <div className="bg-white rounded-2xl border-2 border-hilo p-8 mb-6 w-full">
+          <p className="text-center text-hilo font-bold mb-4">
+            Pista {pistaActual + 1} de {planta.pistas.length}
           </p>
-          <p className="text-xl text-center text-gray-800 font-medium mb-2">
+          <p className="text-xl text-center text-hilo font-medium mb-2">
             "{planta.pistas[pistaActual].es}"
           </p>
-          <p className="text-sm italic text-center text-[#A98467] mb-6">
+          <p className="text-sm italic text-center text-caoba mb-6">
             "{planta.pistas[pistaActual].maya}"
           </p>
           {pistaActual < planta.pistas.length - 1 && (
             <button
               onClick={() => setPistaActual(p => p + 1)}
-              className="w-full bg-yellow-50 text-yellow-700 border-2 border-yellow-200 py-2 rounded-2xl font-bold hover:bg-yellow-100 transition text-sm"
+              className="w-full bg-ocre-claro border-2 border-dashed border-ocre py-2 rounded-xl font-bold hover:bg-ocre/20 transition text-sm"
             >
               Ver otra pista (-10 pts) — Kaxtik jump'éel yaan (-10 pts)
             </button>
@@ -185,10 +184,10 @@ function AdivinaPlanta({ reiniciar }) {
         </div>
 
         {/* Instrucción */}
-        <p className="text-yellow-800 font-bold mb-1 text-center text-lg">
+        <p className="text-hilo font-bold mb-1 text-center text-lg">
           ¿Qué planta es?
         </p>
-        <p className="italic text-[#A98467] text-sm mb-5 text-center">
+        <p className="italic text-caoba text-sm mb-5 text-center">
           Ba'ax paak'al lelo'?
         </p>
 
@@ -200,12 +199,12 @@ function AdivinaPlanta({ reiniciar }) {
               onClick={() => responder(opcion)}
               className={`p-5 rounded-2xl font-bold text-sm border-2 transition duration-200
                 ${seleccion === null
-                  ? "bg-white border-yellow-200 hover:bg-yellow-50 hover:scale-105"
+                  ? "bg-white border-hilo/40 hover:border-hilo hover:bg-(--hilo)/5"
                   : opcion === planta.correcto
                     ? "bg-green-100 border-green-500 text-green-800"
                     : seleccion === opcion
                       ? "bg-red-100 border-red-400 text-red-700"
-                      : "bg-gray-50 border-gray-200 opacity-50"}
+                      : "bg-piedra-clara border-hilo/20 opacity-50"}
               `}
             >
               {opcion}

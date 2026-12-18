@@ -30,10 +30,10 @@ export default function AprenderPalabras() {
 
   return (
     <main className={`min-h-screen ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/lengua-maya" titulo="🔤 Aprende Palabras" maya="Ka'ansaj u k'aaba'">
-        <p className="text-purple-50 text-sm">Toca una palabra para aprender cómo se dice en maya y escucharla</p>
+      <Encabezado tema={tema} volver="/lengua-maya" titulo="Aprende Palabras" maya="Ka'ansaj u k'aaba'">
+        <p className="text-sm">Toca una palabra para aprender cómo se dice en maya y escucharla</p>
       </Encabezado>
-      <Marcador tema={tema} etiqueta="📚 Palabras aprendidas" contador={`${totalAprendidas} / ${totalPalabras}`} />
+      <Marcador tema={tema} etiqueta="Palabras aprendidas" contador={`${totalAprendidas} / ${totalPalabras}`} />
 
       <div className="p-6 max-w-4xl mx-auto">
 
@@ -45,8 +45,8 @@ export default function AprenderPalabras() {
               onClick={() => { setCategoriaActiva(i); setPalabraActiva(null); }}
               className={`px-5 py-3 rounded-2xl font-bold transition duration-200 ${
                 categoriaActiva === i
-                  ? "bg-[#0D47A1] text-white shadow-lg scale-105"
-                  : "bg-white text-gray-700 border-2 border-purple-200 hover:bg-purple-50"
+                  ? "bg-(--hilo) text-(--sobre-hilo)"
+                  : "bg-white text-hilo border-2 border-hilo/40 hover:border-hilo"
               }`}
             >
               {cat.emoji} {cat.nombre}
@@ -64,13 +64,13 @@ export default function AprenderPalabras() {
               <button
                 key={i}
                 onClick={() => seleccionar(palabra)}
-                className={`bg-white rounded-2xl p-4 text-center shadow transition duration-200 hover:scale-105 hover:shadow-lg border-2
-                  ${palabraActiva?.es === palabra.es ? "border-purple-400 bg-purple-50 scale-105" : "border-transparent"}
+                className={`bg-white rounded-2xl p-4 text-center transition duration-200 border-2
+                  ${palabraActiva?.es === palabra.es ? "border-(--hilo) bg-(--hilo)/8" : "border-transparent"}
                   ${aprendida ? "border-green-300" : ""}
                 `}
               >
                 <div className="text-4xl mb-2">{palabra.emoji}</div>
-                <p className="font-bold text-gray-800 text-sm">{palabra.es}</p>
+                <p className="font-bold text-hilo text-sm">{palabra.es}</p>
                 {aprendida && <span className="text-xs text-green-600">✓ Aprendida</span>}
               </button>
             );
@@ -79,23 +79,23 @@ export default function AprenderPalabras() {
 
         {/* Detalle de palabra */}
         {palabraActiva && (
-          <div className="bg-white rounded-[35px] shadow-2xl p-8 text-center">
+          <div className="bg-white rounded-2xl border-2 border-hilo p-8 text-center">
             <div className="text-8xl mb-4">{palabraActiva.emoji}</div>
-            <h2 className="text-3xl font-bold text-gray-800 mb-2">{palabraActiva.es}</h2>
+            <h2 className="text-3xl font-bold text-hilo mb-2">{palabraActiva.es}</h2>
 
             <button
               onClick={() => setMostrarMaya(!mostrarMaya)}
-              className="bg-[#6A2F8C] text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 transition mb-4"
+              className="bg-(--hilo) text-(--sobre-hilo) px-8 py-3 rounded-2xl font-bold transition mb-4"
             >
               {mostrarMaya ? "Ocultar maya" : "¿Cómo se dice en maya? 🔊"}
             </button>
 
             {mostrarMaya && (
-              <div className="bg-purple-50 rounded-2xl p-6 mt-2">
-                <p className="text-5xl font-bold text-[#6A2F8C] mb-2">{palabraActiva.maya}</p>
+              <div className="bg-ocre-claro rounded-xl p-6 mt-2">
+                <p className="text-5xl font-bold text-caoba mb-2">{palabraActiva.maya}</p>
                 <button
                   onClick={() => pronunciar(palabraActiva.maya)}
-                  className="bg-purple-100 text-purple-800 px-4 py-2 rounded-xl font-bold hover:scale-105 transition text-sm"
+                  className="bg-hilo text-piedra px-4 py-2 rounded-xl font-bold transition text-sm"
                 >
                   🔊 Escuchar de nuevo
                 </button>
@@ -105,10 +105,9 @@ export default function AprenderPalabras() {
         )}
 
         {!palabraActiva && (
-          <div className="bg-white rounded-[35px] p-8 text-center shadow-lg">
-            <p className="text-6xl mb-4">👆</p>
-            <p className="text-gray-500">Toca una palabra para aprender cómo se dice en maya</p>
-            <p className="italic text-[#A98467] text-sm mt-2">Taach u k'aaba' — ka'ansaj bix u t'aan maya</p>
+          <div className="bg-white rounded-2xl p-8 text-center">
+            <p className="text-tinta">Toca una palabra para aprender cómo se dice en maya</p>
+            <p className="italic text-caoba text-sm mt-2">Taach u k'aaba' — ka'ansaj bix u t'aan maya</p>
           </div>
         )}
       </div>

@@ -51,7 +51,7 @@ function RutaProtegida({ children }) {
 }
 
 function Cargando() {
-  return <p className="min-h-screen grid place-items-center text-xl text-[#2C5F4D]">Cargando…</p>;
+  return <p className="min-h-screen grid place-items-center text-xl text-tinta">Cargando…</p>;
 }
 
 function App() {
