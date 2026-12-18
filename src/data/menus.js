@@ -55,6 +55,13 @@ export const menus = {
     descripcion: "Aprende palabras y expresiones mayas mientras juegas y te diviertes.",
     descripcionMaya: "Ka'ansaj u t'aan maya yéetel báaxal — Ko'ox kanik!",
     elige: ELIGE_JUEGO,
+    // Ilustraciones del encabezado y hojas de selva a los lados (public/juegos/).
+    decoracion: {
+      heroe: "/juegos/lengua-heroe.webp",
+      heroeIzquierda: "/juegos/lengua-heroe-izq.webp",
+      ladoIzquierdo: "/juegos/selva-lado-izq.webp",
+      ladoDerecho: "/juegos/selva-lado-der.webp",
+    },
     juegos: [
       {
         motivo: "rombo",
