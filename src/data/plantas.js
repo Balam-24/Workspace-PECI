@@ -60,7 +60,7 @@ export const plantas = [
   {
     nombre: "Hierbabuena",
     maya: "Yerbabuena",
-    emoji: "🍵",
+    emoji: "🪴",
     color: "bg-white border-hilo/40",
     origen: "Viene de Europa y Asia y llegó a América con los españoles.",
     comoEs: "Hojas arrugadas con orilla dentada y un olor muy fresco.",

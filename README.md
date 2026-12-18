@@ -11,6 +11,7 @@ npm install
 npm run dev      # servidor de desarrollo
 npm run build    # build de producción en dist/
 npm run lint
+npm test         # pruebas de la lógica y los datos (src/pruebas/)
 ```
 
 ## Despliegue

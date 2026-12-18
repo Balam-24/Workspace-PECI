@@ -1,4 +1,5 @@
 import { app } from "../firebase";
+import { combinarResultado } from "./resultado";
 
 // Progreso de cada niño en Firestore: un documento progreso/{uid} con
 // { juegos: { [idJuego]: { veces, mejorPuntos, mejorPorcentaje, ultima } } }.
@@ -9,9 +10,6 @@ async function firestore() {
   return { ...fs, db: fs.getFirestore(app) };
 }
 
-// Mayor de dos valores; null significa "no aplica" (por ejemplo, un juego sin porcentaje).
-const mayor = (a, b) => (a == null ? b ?? null : b == null ? a : Math.max(a, b));
-
 export async function guardarResultado(uid, juego, { puntos = null, porcentaje = null }) {
   const { db, doc, runTransaction, serverTimestamp } = await firestore();
   const ref = doc(db, "progreso", uid);
@@ -21,12 +19,7 @@ export async function guardarResultado(uid, juego, { puntos = null, porcentaje =
       ref,
       {
         juegos: {
-          [juego]: {
-            veces: (previo.veces ?? 0) + 1,
-            mejorPuntos: mayor(previo.mejorPuntos, puntos),
-            mejorPorcentaje: mayor(previo.mejorPorcentaje, porcentaje),
-            ultima: serverTimestamp(),
-          },
+          [juego]: { ...combinarResultado(previo, { puntos, porcentaje }), ultima: serverTimestamp() },
         },
       },
       { merge: true }
