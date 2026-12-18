@@ -58,6 +58,7 @@ export const menus = {
     juegos: [
       {
         motivo: "rombo",
+        imagen: "/juegos/lengua-memorama.webp",
         titulo: "Memorama Maya",
         maya: "Memorama Maaya",
         descripcion: "Encuentra los pares de palabras en español y en maya.",
@@ -66,6 +67,7 @@ export const menus = {
       },
       {
         motivo: "flor",
+        imagen: "/juegos/lengua-palabras.webp",
         titulo: "Aprende Palabras",
         maya: "Ka'ansaj u k'aaba'",
         descripcion: "Aprende vocabulario maya de forma divertida.",
@@ -74,6 +76,7 @@ export const menus = {
       },
       {
         motivo: "estrella",
+        imagen: "/juegos/lengua-trivia.webp",
         titulo: "Trivia Maya",
         maya: "Trivia Maaya",
         descripcion: "Pon a prueba tus conocimientos sobre la cultura maya.",

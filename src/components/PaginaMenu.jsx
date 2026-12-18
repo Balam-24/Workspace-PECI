@@ -36,9 +36,15 @@ export default function PaginaMenu({ menu }) {
                 to={juego.ruta}
                 className="group h-full bg-piedra border-[2.5px] border-hilo rounded-2xl overflow-hidden flex flex-col shadow-[0_5px_0_#16302a] active:translate-y-1 active:shadow-[0_1px_0_var(--color-hilo)] transition-[transform,box-shadow] duration-75"
               >
-                <div className="bg-(--hilo) h-32 grid place-items-center">
-                  <Motivo nombre={juego.motivo} color="var(--sobre-hilo)" tamano={72} />
-                </div>
+                {juego.imagen ? (
+                  <div className="bg-(--hilo) h-56 p-3 flex items-center justify-center overflow-hidden">
+                    <img src={juego.imagen} alt="" className="max-h-full max-w-full object-contain" />
+                  </div>
+                ) : (
+                  <div className="bg-(--hilo) h-32 grid place-items-center">
+                    <Motivo nombre={juego.motivo} color="var(--sobre-hilo)" tamano={72} />
+                  </div>
+                )}
                 <div className="p-5 flex flex-col flex-1">
                   <h3 className="text-2xl font-extrabold">{juego.titulo}</h3>
                   <p lang="yua" className="italic text-caoba text-sm mb-3">{juego.maya}</p>
