@@ -3,7 +3,6 @@ import { barajar } from "../lib/azar";
 import { conReinicio } from "../lib/conReinicio";
 import { temas } from "../data/temas";
 import Encabezado from "../components/juego/Encabezado";
-import Motivo from "../components/bordado/Motivo";
 import Marcador from "../components/juego/Marcador";
 import PantallaFinal from "../components/juego/PantallaFinal";
 import { palabras } from "../data/vocabulario";
@@ -23,6 +22,7 @@ function generarCartas() {
 }
 
 const tema = temas.cenote;
+const RUTA = "/juegos/memorama";
 
 function MemoramaCenote({ reiniciar }) {
   const [cartas] = useState(generarCartas);
@@ -92,51 +92,71 @@ function MemoramaCenote({ reiniciar }) {
   }
 
   return (
-    <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
-      <Encabezado tema={tema} volver="/game/cenote" titulo="Memorama del Cenote" maya="Memorama ts'ono'ot">
+    <main className={`relative min-h-screen flex flex-col items-center overflow-hidden ${tema.pagina}`}>
+      <Encabezado
+        tema={tema}
+        volver="/game/cenote"
+        titulo="Memorama del Cenote"
+        maya="Memorama ts'ono'ot"
+        escena={{
+          fondo: "bg-linear-to-b from-[#38a8b3] via-[#1f7d93] to-[#17576f]",
+          izquierda: `${RUTA}/cenote-izq.webp`,
+          derecha: `${RUTA}/cenote-der.webp`,
+        }}
+      >
         <p className="text-sm">Une cada palabra en español con su par en maya</p>
         <p lang="yua" className="italic text-xs mt-1">Ts'aik u k'aaba' español yéetel u k'aaba' maya</p>
       </Encabezado>
-      <Marcador tema={tema} etiqueta={`${intentos} intentos`} contador={`${encontradas.length}/${pares.length} pares`} />
+      <Marcador
+        etiqueta={`${intentos} intentos`}
+        avance={encontradas.length / pares.length}
+        contador={`${encontradas.length}/${pares.length} pares`}
+        iconos={{ izquierda: `${RUTA}/icono-intentos.webp`, derecha: `${RUTA}/icono-pares.webp` }}
+      />
 
-      <div className="p-6 flex flex-col items-center w-full max-w-3xl">
+      <img src={`${RUTA}/esquina-izq.webp`} alt="" className="hidden lg:block absolute left-0 bottom-0 w-64 pointer-events-none" />
+      <img src={`${RUTA}/esquina-der.webp`} alt="" className="hidden lg:block absolute right-0 bottom-0 w-44 pointer-events-none" />
 
-        <div className="grid grid-cols-4 gap-3 w-full">
-          {cartas.map((carta) => (
-            <button
-              key={carta.id}
-              onClick={() => voltear(carta)}
-              aria-label={estaVolteada(carta) ? `${carta.texto} (${carta.tipo === "es" ? "español" : "maya"})` : "Carta boca abajo"}
-              className={`h-28 rounded-xl border-2 border-hilo flex flex-col items-center justify-center
-                font-bold text-center px-2 transition duration-300
-                ${estaVolteada(carta)
-                  ? estaEncontrada(carta)
-                    ? "bg-ocre-claro text-tinta"
-                    : "bg-white -translate-y-1"
-                  : "bg-(--hilo) hover:-translate-y-1"
-                }
-              `}
-            >
-              {estaVolteada(carta) ? (
-                <>
-                  <span className="text-2xl mb-1">{carta.emoji}</span>
-                  <span className={`text-sm font-bold ${estaEncontrada(carta) ? "text-tinta" : "text-hilo"}`}>
-                    {carta.texto}
-                  </span>
-                  <span className="text-xs text-tinta mt-1">
-                    {carta.tipo === "es" ? "Español" : "Maya"}
-                  </span>
-                </>
-              ) : (
-                <Motivo nombre="gota" color="var(--sobre-hilo)" tamano={40} />
-              )}
-            </button>
-          ))}
+      {/* El tablero se achica para caber en la pantalla: 5 x 4 cartas en escritorio, 4 x 5 en el teléfono. */}
+      <div className="relative w-full px-4 py-5 md:py-6 max-w-[max(22rem,min(52rem,calc((100dvh-22rem)*1.85)))]">
+        <div className="grid grid-cols-4 md:grid-cols-5 gap-2 md:gap-3">
+          {cartas.map((carta) => {
+            const volteada = estaVolteada(carta);
+            const encontrada = estaEncontrada(carta);
+            return (
+              <button
+                key={carta.id}
+                onClick={() => voltear(carta)}
+                aria-label={volteada ? `${carta.texto} (${carta.tipo === "es" ? "español" : "maya"})` : "Carta boca abajo"}
+                className={`aspect-[3/2] rounded-xl overflow-hidden flex flex-col items-center justify-center text-center px-1
+                  transition duration-300 shadow-[0_3px_0_rgba(23,87,111,0.35)]
+                  ${volteada
+                    ? encontrada
+                      ? "bg-ocre-claro border-2 border-ocre"
+                      : "bg-piedra-clara border-2 border-azul-maya -translate-y-1"
+                    : "hover:-translate-y-1"
+                  }`}
+              >
+                {volteada ? (
+                  <>
+                    <span className="text-xl md:text-2xl leading-none">{carta.emoji}</span>
+                    <span
+                      lang={carta.tipo === "maya" ? "yua" : undefined}
+                      className={`text-xs md:text-sm font-bold leading-tight mt-1 ${carta.tipo === "maya" ? "text-caoba" : "text-hilo"}`}
+                    >
+                      {carta.texto}
+                    </span>
+                    <span className="hidden sm:block text-[0.65rem] text-tinta">
+                      {carta.tipo === "es" ? "Español" : "Maya"}
+                    </span>
+                  </>
+                ) : (
+                  <img src={`${RUTA}/carta-reverso.webp`} alt="" className="w-full h-full object-cover" />
+                )}
+              </button>
+            );
+          })}
         </div>
-
-        <p className="mt-8 text-hilo font-bold text-lg">
-          {encontradas.length} / {pares.length} pares encontrados
-        </p>
       </div>
     </main>
   );
