@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { plantas, AVISO_PLANTAS } from "../data/plantas";
+import { temas } from "../data/temas";
+import Encabezado from "../components/juego/Encabezado";
+import Marcador from "../components/juego/Marcador";
+
+const tema = temas.plantas;
 
 export default function ExploraPlantas() {
   const [activa, setActiva] = useState(null);
@@ -14,30 +19,12 @@ export default function ExploraPlantas() {
   };
 
  return (
-   <div className="min-h-screen flex flex-col items-center" style={{backgroundColor: "#1E3A5F"}}>
-
-{/* HERO */}
-<div className="w-full px-6 py-8 relative overflow-hidden" style={{backgroundColor: "#1E3A5F"}}>
-        <div className="absolute top-2 right-6 text-[80px] opacity-10">🌿</div>
-        <div className="absolute bottom-2 left-6 text-[60px] opacity-10">🌺</div>
-        <div className="max-w-4xl mx-auto relative z-10">
-          <Link to="/saberes/plantas" className="text-green-100 font-bold hover:text-white transition">← Volver</Link>
-          <h1 className="text-4xl font-bold text-white mt-3 mb-1">📖 Explora las Plantas</h1>
-          <p className="italic text-green-100 mb-2">Kaxtik le paak'alo'ob</p>
-          <p className="text-green-50 text-sm">Toca cada planta para saber cómo es, de dónde viene y cómo la usan las familias de Yucatán.</p>
-          <p role="note" className="mt-4 bg-white/15 rounded-2xl px-4 py-3 text-white text-sm font-semibold">⚠️ {AVISO_PLANTAS}</p>
-        </div>
-      </div>
-
-      {/* CONTADOR */}
-      <div className="sticky top-0 z-50 w-full px-6 py-3 shadow-lg" style={{backgroundColor: "#163252"}}>
-        <div className="max-w-4xl mx-auto flex justify-between items-center">
-          <p className="text-white font-bold">🌿 Plantas exploradas</p>
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">
-            {visitadas.length} / {plantas.length}
-          </div>
-        </div>
-      </div>
+    <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
+      <Encabezado tema={tema} volver="/saberes/plantas" titulo="📖 Explora las Plantas" maya="Kaxtik le paak'alo'ob">
+        <p className="text-green-50 text-sm">Toca cada planta para saber cómo es, de dónde viene y cómo la usan las familias de Yucatán.</p>
+        <p role="note" className="mt-4 bg-white/15 rounded-2xl px-4 py-3 text-white text-sm font-semibold">⚠️ {AVISO_PLANTAS}</p>
+      </Encabezado>
+      <Marcador tema={tema} etiqueta="🌿 Plantas exploradas" contador={`${visitadas.length} / ${plantas.length}`} />
 
       <div className="p-6 w-full max-w-4xl">
 
@@ -108,6 +95,6 @@ export default function ExploraPlantas() {
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 }

@@ -33,13 +33,14 @@ Las palabras básicas (*ja'*, *che'*, *k'in*, *uj*, *pepen*, *kaab*, *aak*, *bal
 
 ## Textos sin traducción al maya
 
-Estos textos se escribieron al rehacer la sección de plantas. Para no inventar, no se tradujeron:
+Estos textos se escribieron o cambiaron después de la auditoría. Para no inventar, no se tradujeron:
 
 - Las descripciones de cada planta en `src/data/plantas.js`: `origen`, `comoEs`, `tradicion` y `pista`.
 - El aviso de seguridad de las plantas (`AVISO_PLANTAS`).
-- Las descripciones de Explora las Plantas e Identifica la Planta en `src/pages/PlantasMenu.jsx`, y la de Plantas Medicinales en `src/pages/Saberes.jsx`.
-- El dato de la sección "¿Sabías que...?" de `src/pages/PlantasMenu.jsx`.
+- Las descripciones de Explora las Plantas e Identifica la Planta en `src/data/menus.js`.
+- El dato de la sección "¿Sabías que...?" de Plantas Medicinales en `src/data/menus.js`.
 - El aviso general del maya (`src/components/AvisoMaya.jsx`).
+- Las descripciones de Salva el Cenote y Construye tu Milpa en `src/data/menus.js`, y las instrucciones de esos dos juegos: antes decían "arrastra" y ahora dicen "toca".
 
 ## La voz
 

@@ -1,5 +1,12 @@
-import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { barajar } from "../lib/azar";
+import { conReinicio } from "../lib/conReinicio";
+import { temas } from "../data/temas";
+import Encabezado from "../components/juego/Encabezado";
+import Marcador from "../components/juego/Marcador";
+import PantallaFinal from "../components/juego/PantallaFinal";
+
+const tema = temas.lengua;
 
 const preguntas = [
   {
@@ -88,12 +95,8 @@ const preguntas = [
   },
 ];
 
-function mezclar(arr) {
-  return [...arr].sort(() => Math.random() - 0.5);
-}
-
-export default function TriviaMaya() {
-  const preguntasMezcladas = useMemo(() => mezclar(preguntas), []);
+function TriviaMaya({ reiniciar }) {
+  const [preguntasMezcladas] = useState(() => barajar(preguntas));
   const [actual, setActual] = useState(0);
   const [puntaje, setPuntaje] = useState(0);
   const [seleccion, setSeleccion] = useState(null);
@@ -112,82 +115,35 @@ export default function TriviaMaya() {
     }, 1200);
   };
 
-  const reiniciar = () => window.location.reload();
   const porcentaje = Math.round((puntaje / (preguntasMezcladas.length * 10)) * 100);
 
   if (terminado) {
     return (
-      <div className="min-h-screen bg-[#F4F0E6] flex flex-col items-center justify-center p-10 text-center">
-        <div className="bg-white rounded-[40px] shadow-2xl p-12 max-w-xl w-full relative overflow-hidden">
-          <div className="absolute top-4 right-4 text-6xl opacity-10">🗣️</div>
-          <div className="text-8xl mb-4">{porcentaje >= 80 ? "🏆" : porcentaje >= 50 ? "👍" : "💪"}</div>
-          <h2 className="text-4xl font-bold text-purple-800 mb-1">¡Trivia terminada!</h2>
-          <p className="italic text-[#A98467] mb-6">Ts'o'ok le trivia maaya</p>
-          <div className="bg-purple-50 rounded-2xl p-4 mb-6 border border-purple-200">
-            <p className="text-5xl font-bold text-purple-700">{puntaje} pts</p>
-            <p className="text-gray-500 mt-1">{porcentaje}% correcto</p>
-            <div className="w-full bg-gray-200 rounded-full h-3 mt-3">
-              <div className="bg-purple-500 h-3 rounded-full transition-all" style={{width: `${porcentaje}%`}}/>
-            </div>
-          </div>
-          <div className="bg-[#FFF9E6] border-l-4 border-[#E9C46A] rounded-2xl p-6 text-left mb-6">
-            <p className="text-lg font-bold text-[#2C5F4D] mb-2">🗣️ Reflexión</p>
-            <p className="text-gray-700 leading-relaxed">
-              {porcentaje >= 80
-                ? "¡Eres un experto en lengua maya! Cada palabra que aprendes ayuda a mantener viva esta lengua milenaria."
-                : porcentaje >= 50
-                ? "¡Buen trabajo! La lengua maya tiene miles de palabras hermosas. ¡Sigue aprendiendo!"
-                : "¡No te rindas! Aprender una lengua toma tiempo. ¡Practica con Aprende Palabras primero!"}
-            </p>
-            <p className="text-sm italic text-[#A98467] mt-3">
-              Le maaya t'aan ku kuxtal yéetel to'one'ex — La lengua maya vive con nosotros
-            </p>
-          </div>
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button onClick={reiniciar} className="bg-[#6A2F8C] text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 transition">
-              Jugar de nuevo 🔄
-            </button>
-            <Link to="/lengua-maya/palabras" className="bg-purple-100 text-purple-800 px-8 py-3 rounded-2xl font-bold hover:scale-105 transition">
-              Aprende Palabras 🔤
-            </Link>
-            <Link to="/lengua-maya" className="bg-[#E9C46A] text-[#1E3D32] px-8 py-3 rounded-2xl font-bold hover:scale-105 transition">
-              Volver
-            </Link>
-          </div>
-        </div>
-      </div>
+      <PantallaFinal
+        tema={tema}
+        titulo="¡Trivia terminada!"
+        maya="Ts'o'ok le trivia maaya"
+        puntos={puntaje}
+        porcentaje={porcentaje}
+        icono="🗣️"
+        reflexion={(p) =>
+          p >= 80
+            ? "¡Eres un experto en lengua maya! Cada palabra que aprendes ayuda a mantener viva esta lengua milenaria."
+            : p >= 50
+            ? "¡Buen trabajo! La lengua maya tiene miles de palabras hermosas. ¡Sigue aprendiendo!"
+            : "¡No te rindas! Aprender una lengua toma tiempo. ¡Practica con Aprende Palabras primero!"
+        }
+        reflexionMaya="Le maaya t'aan ku kuxtal yéetel to'one'ex — La lengua maya vive con nosotros"
+        onReiniciar={reiniciar}
+        enlaces={[{ to: "/lengua-maya/palabras", texto: "Aprende Palabras 🔤" }, { to: "/lengua-maya", texto: "Volver" }]}
+      />
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center" style={{backgroundColor: "#FCE4EC"}}>
-
-      {/* HERO */}
-      <div className="w-full px-6 py-8 relative overflow-hidden" style={{background: "linear-gradient(135deg, #C2185B, #E91E63)"}}>
-        <div className="absolute top-2 right-6 text-[80px] opacity-10">🧠</div>
-        <div className="absolute bottom-2 left-6 text-[60px] opacity-10">💡</div>
-        <div className="max-w-2xl mx-auto relative z-10">
-          <Link to="/lengua-maya" className="text-purple-100 font-bold hover:text-white transition">← Volver</Link>
-          <h1 className="text-4xl font-bold text-white mt-3 mb-1">🧠 Trivia Maya</h1>
-          <p className="italic text-purple-100 mb-2">Trivia Maaya</p>
-        </div>
-      </div>
-
-      {/* STATS */}
-      <div className="sticky top-0 z-50 w-full px-6 py-3 shadow-lg" style={{backgroundColor: "#880E4F"}}>
-        <div className="max-w-2xl mx-auto flex gap-4 justify-between items-center">
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">⭐ {puntaje} pts</div>
-          <div className="flex-1">
-            <div className="w-full bg-white/20 rounded-full h-3">
-              <div className="bg-[#E9C46A] h-3 rounded-full transition-all duration-500"
-                style={{ width: `${(actual / preguntasMezcladas.length) * 100}%` }} />
-            </div>
-          </div>
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">
-            {actual + 1}/{preguntasMezcladas.length}
-          </div>
-        </div>
-      </div>
+    <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
+      <Encabezado tema={tema} volver="/lengua-maya" titulo="🧠 Trivia Maya" maya="Trivia Maaya" />
+      <Marcador tema={tema} puntos={puntaje} avance={actual / preguntasMezcladas.length} contador={`${actual + 1}/${preguntasMezcladas.length}`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
@@ -228,6 +184,8 @@ export default function TriviaMaya() {
           </p>
         )}
       </div>
-    </div>
+    </main>
   );
 }
+
+export default conReinicio(TriviaMaya);

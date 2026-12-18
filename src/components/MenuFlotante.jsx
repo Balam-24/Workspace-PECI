@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { palabras } from "../data/vocabulario";
-import { pronunciar } from "../data/voz";
+import { pronunciar } from "../lib/voz";
 
 const juegos = [
   { nombre: "Clasifica la Basura", emoji: "♻️", ruta: "/game/reciclaje" },

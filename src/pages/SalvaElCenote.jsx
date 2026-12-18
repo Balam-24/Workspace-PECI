@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { conReinicio } from "../lib/conReinicio";
+import { temas } from "../data/temas";
+import Encabezado from "../components/juego/Encabezado";
+import Marcador from "../components/juego/Marcador";
+import PantallaFinal from "../components/juego/PantallaFinal";
+
+const tema = temas.cenote;
 
 const acciones = [
   { id: 1,  texto: "Tirar basura al cenote",        maya: "Ts'aik sóolel ich ts'ono'ot",      tipo: "mala" },
@@ -14,179 +20,128 @@ const acciones = [
   { id: 10, texto: "Contaminar el agua subterránea", maya: "K'aas u ts'o'ok u ja' yok'ol kab", tipo: "mala" },
 ];
 
-export default function SalvaElCenote() {
+const LADOS = [
+  { tipo: "buena", titulo: "✅ Buena acción", maya: "Ts'aik wáaj ku yáantik", caja: "border-green-400 bg-green-50", texto: "text-green-700", ficha: "bg-green-200 text-green-800" },
+  { tipo: "mala", titulo: "❌ Mala acción", maya: "Ts'aik wáaj ku k'aasik", caja: "border-red-400 bg-red-50", texto: "text-red-700", ficha: "bg-red-200 text-red-800" },
+];
+
+function SalvaElCenote({ reiniciar }) {
   const [clasificadas, setClasificadas] = useState([]);
-  const [arrastrado, setArrastrado] = useState(null);
+  const [elegida, setElegida] = useState(null);
   const [feedback, setFeedback] = useState(null);
-  const [terminado, setTerminado] = useState(false);
   const [puntaje, setPuntaje] = useState(0);
 
-  const pendientes = acciones.filter(a => !clasificadas.find(c => c.id === a.id));
+  const pendientes = acciones.filter(a => !clasificadas.some(c => c.id === a.id));
+  const terminado = clasificadas.length === acciones.length && !feedback;
 
-  const onDragStart = (accion) => setArrastrado(accion);
-
-  const onDrop = (tipo) => {
-    if (!arrastrado) return;
-    const correcto = arrastrado.tipo === tipo;
-    setFeedback({ id: arrastrado.id, correcto });
+  // Primero se toca una acción y después el lado donde va.
+  const colocar = (tipo) => {
+    if (!elegida || feedback) return;
+    const correcto = elegida.tipo === tipo;
+    setFeedback({ id: elegida.id, correcto });
     if (correcto) setPuntaje(p => p + 10);
-    setClasificadas(prev => [...prev, arrastrado]);
-    setArrastrado(null);
-    setTimeout(() => {
-      setFeedback(null);
-      if (clasificadas.length + 1 >= acciones.length) setTerminado(true);
-    }, 900);
-  };
-
-  const reiniciar = () => {
-    setClasificadas([]);
-    setArrastrado(null);
-    setFeedback(null);
-    setTerminado(false);
-    setPuntaje(0);
+    setClasificadas(prev => [...prev, elegida]);
+    setElegida(null);
+    setTimeout(() => setFeedback(null), 900);
   };
 
   const porcentaje = Math.round((puntaje / (acciones.length * 10)) * 100);
 
   if (terminado) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-10 text-center" style={{background: "linear-gradient(135deg, #0D47A1, #1565C0)"}}>
-        <div className="bg-white rounded-[40px] shadow-2xl p-12 max-w-xl w-full relative overflow-hidden">
-          <div className="absolute top-4 right-4 text-6xl opacity-10">💧</div>
-          <div className="text-8xl mb-4">{porcentaje >= 80 ? "🏆" : porcentaje >= 50 ? "👍" : "💪"}</div>
-          <h2 className="text-4xl font-bold text-blue-800 mb-1">¡Cenote salvado!</h2>
-          <p className="italic text-[#A98467] mb-6">Ts'o'ok le báaxal</p>
-          <div className="bg-blue-50 rounded-2xl p-4 mb-6 border border-blue-200">
-            <p className="text-5xl font-bold text-blue-700">{puntaje} pts</p>
-            <p className="text-gray-500 mt-1">{porcentaje}% correcto</p>
-            <div className="w-full bg-gray-200 rounded-full h-3 mt-3">
-              <div className="bg-blue-500 h-3 rounded-full transition-all" style={{width: `${porcentaje}%`}}/>
-            </div>
-          </div>
-          <div className="bg-[#FFF9E6] border-l-4 border-[#E9C46A] rounded-2xl p-6 text-left mb-6">
-            <p className="text-lg font-bold text-[#2C5F4D] mb-2">💧 Reflexión</p>
-            <p className="text-gray-700 leading-relaxed">
-              {porcentaje >= 80
-                ? "¡Eres un guardián del cenote! Los cenotes son el corazón del mundo maya. Cada acción que tomamos cerca de ellos puede protegerlos o dañarlos para siempre."
-                : porcentaje >= 50
-                ? "Vas por buen camino. Recuerda que los cenotes tardaron miles de años en formarse. Cuidarlos es respetar la historia y el futuro de nuestra tierra."
-                : "¡No te rindas! Los cenotes necesitan tu ayuda. Aprender qué los daña es el primer paso para protegerlos."}
-            </p>
-            <p className="text-sm italic text-[#A98467] mt-3">
-              Le ts'ono'ot u puksi'ik'al u lu'um maya — El cenote es el corazón de la tierra maya
-            </p>
-          </div>
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button onClick={reiniciar} className="bg-[#0D47A1] text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Jugar de nuevo 🔄
-            </button>
-            <Link to="/game/cenote/memorama" className="bg-[#E9C46A] text-[#1E3D32] px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Jugar Memorama 🃏
-            </Link>
-            <Link to="/game/cenote" className="bg-blue-100 text-blue-800 px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Volver
-            </Link>
-          </div>
-        </div>
-      </div>
+      <PantallaFinal
+        tema={tema}
+        titulo="¡Cenote salvado!"
+        maya="Ts'o'ok le báaxal"
+        puntos={puntaje}
+        porcentaje={porcentaje}
+        icono="💧"
+        reflexion={(p) =>
+          p >= 80
+            ? "¡Eres un guardián del cenote! Los cenotes son el corazón del mundo maya. Cada acción que tomamos cerca de ellos puede protegerlos o dañarlos para siempre."
+            : p >= 50
+            ? "Vas por buen camino. Recuerda que los cenotes tardaron miles de años en formarse. Cuidarlos es respetar la historia y el futuro de nuestra tierra."
+            : "¡No te rindas! Los cenotes necesitan tu ayuda. Aprender qué los daña es el primer paso para protegerlos."
+        }
+        reflexionMaya="Le ts'ono'ot u puksi'ik'al u lu'um maya — El cenote es el corazón de la tierra maya"
+        onReiniciar={reiniciar}
+        enlaces={[
+          { to: "/game/cenote/memorama", texto: "Jugar Memorama 🃏" },
+          { to: "/game/cenote", texto: "Volver" },
+        ]}
+      />
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center" style={{backgroundColor: "#BBDEFB"}}>
-
-      {/* HERO */}
-      <div className="w-full px-6 py-8 relative overflow-hidden" style={{background: "linear-gradient(135deg, #0D47A1, #1565C0)"}}>
-        <div className="absolute top-2 right-6 text-[80px] opacity-10">💧</div>
-        <div className="absolute bottom-2 left-6 text-[60px] opacity-10">🌊</div>
-        <div className="absolute top-10 left-1/3 text-[50px] opacity-10">🐠</div>
-        <div className="max-w-3xl mx-auto relative z-10">
-          <Link to="/game/cenote" className="text-blue-100 font-bold hover:text-white transition">← Volver</Link>
-          <h1 className="text-4xl font-bold text-white mt-3 mb-1">💧 Salva el Cenote</h1>
-          <p className="italic text-blue-100 mb-2">Taakpajal le ts'ono'ot</p>
-        </div>
-      </div>
-
-      {/* STATS */}
-      <div className="sticky top-0 z-50 w-full px-6 py-3 shadow-lg" style={{backgroundColor: "#0A3270"}}>
-        <div className="max-w-3xl mx-auto flex gap-4 justify-between items-center">
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">⭐ {puntaje} pts</div>
-          <div className="flex-1">
-            <div className="w-full bg-white/20 rounded-full h-3">
-              <div className="bg-[#E9C46A] h-3 rounded-full transition-all duration-500"
-                style={{ width: `${(clasificadas.length / acciones.length) * 100}%` }} />
-            </div>
-          </div>
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">
-            {clasificadas.length}/{acciones.length}
-          </div>
-        </div>
-      </div>
+    <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
+      <Encabezado tema={tema} volver="/game/cenote" titulo="💧 Salva el Cenote" maya="Taakpajal le ts'ono'ot" />
+      <Marcador
+        tema={tema}
+        puntos={puntaje}
+        avance={clasificadas.length / acciones.length}
+        contador={`${clasificadas.length}/${acciones.length}`}
+      />
 
       <div className="p-6 flex flex-col items-center w-full max-w-3xl">
-
-        <p className="text-blue-900 font-bold mb-1 text-center text-lg">
-          Arrastra cada acción al lugar correcto
-        </p>
-        <p className="text-sm italic text-[#A98467] mb-8 text-center">
-          Jaats'uts u ts'aik bix u bin — Arrastra hacia donde corresponde
+        <p className="text-blue-900 font-bold mb-8 text-center text-lg">
+          {elegida
+            ? `Ahora toca el lado donde va: “${elegida.texto}”`
+            : "Toca una acción y luego el lado donde va"}
         </p>
 
-        {/* Zonas de drop */}
-        <div className="grid grid-cols-2 gap-6 w-full mb-8">
-          {["buena", "mala"].map((tipo) => (
-            <div
-              key={tipo}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={() => onDrop(tipo)}
-              className={`min-h-[220px] rounded-3xl border-4 border-dashed p-4 transition duration-300
-                ${tipo === "buena"
-                  ? "border-green-400 bg-green-50"
-                  : "border-red-400 bg-red-50"}
-                ${arrastrado ? "scale-105 shadow-xl" : ""}
-              `}
+        <div className="grid grid-cols-2 gap-4 md:gap-6 w-full mb-8">
+          {LADOS.map((lado) => (
+            <button
+              key={lado.tipo}
+              onClick={() => colocar(lado.tipo)}
+              disabled={!elegida}
+              className={`min-h-[220px] rounded-3xl border-4 border-dashed p-4 text-left transition duration-300 ${lado.caja}
+                ${elegida ? "scale-[1.02] shadow-xl cursor-pointer" : "cursor-default"}`}
             >
-              <p className={`text-xl font-bold text-center mb-1 ${tipo === "buena" ? "text-green-700" : "text-red-700"}`}>
-                {tipo === "buena" ? "✅ Buena acción" : "❌ Mala acción"}
-              </p>
-              <p className={`text-xs italic text-center mb-4 ${tipo === "buena" ? "text-green-500" : "text-red-400"}`}>
-                {tipo === "buena" ? "Ts'aik wáaj ku yáantik" : "Ts'aik wáaj ku k'aasik"}
-              </p>
-              <div className="flex flex-wrap gap-2 justify-center">
+              <span className={`block text-xl font-bold text-center mb-1 ${lado.texto}`}>{lado.titulo}</span>
+              <span className={`block text-xs italic text-center mb-4 ${lado.texto}`}>{lado.maya}</span>
+              <span className="flex flex-wrap gap-2 justify-center">
                 {clasificadas
-                  .filter(c => c.tipo === tipo)
+                  .filter(c => c.tipo === lado.tipo)
                   .map(c => (
-                    <div key={c.id} className={`px-3 py-1 rounded-xl text-sm font-medium
-                      ${tipo === "buena" ? "bg-green-200 text-green-800" : "bg-red-200 text-red-800"}`}>
+                    <span
+                      key={c.id}
+                      className={`px-3 py-1 rounded-xl text-sm font-medium ${lado.ficha}
+                        ${feedback?.id === c.id ? (feedback.correcto ? "ring-4 ring-green-500" : "ring-4 ring-red-500") : ""}`}
+                    >
                       {c.texto}
-                    </div>
+                    </span>
                   ))}
-              </div>
-            </div>
+              </span>
+            </button>
           ))}
         </div>
 
-        {/* Acciones pendientes */}
+        {feedback && (
+          <p role="status" className={`mb-6 text-xl font-bold ${feedback.correcto ? "text-green-700" : "text-red-700"}`}>
+            {feedback.correcto ? "✅ ¡Correcto! — Jach ma'alob!" : "❌ Esa acción iba del otro lado"}
+          </p>
+        )}
+
         <p className="text-blue-900 font-bold mb-4 text-center">Acciones para clasificar:</p>
         <div className="flex flex-wrap gap-4 justify-center">
           {pendientes.map((accion) => (
-            <div
+            <button
               key={accion.id}
-              draggable
-              onDragStart={() => onDragStart(accion)}
-              className={`bg-white rounded-2xl px-5 py-4 shadow-lg cursor-grab active:cursor-grabbing
-                hover:scale-105 transition duration-200 text-center max-w-[180px] border-2
-                ${feedback?.id === accion.id
-                  ? feedback.correcto ? "bg-green-100 border-green-400" : "bg-red-100 border-red-400"
-                  : "border-blue-200"}
-              `}
+              onClick={() => setElegida(accion)}
+              aria-pressed={elegida?.id === accion.id}
+              className={`bg-white rounded-2xl px-5 py-4 shadow-lg transition duration-200 text-center max-w-[180px] border-2
+                ${elegida?.id === accion.id ? "border-blue-600 ring-4 ring-blue-300 scale-105" : "border-blue-200 hover:scale-105"}`}
             >
-              <p className="font-bold text-gray-800 text-sm">{accion.texto}</p>
-              <p className="text-xs italic text-[#A98467] mt-1">{accion.maya}</p>
-            </div>
+              <span className="block font-bold text-gray-800 text-sm">{accion.texto}</span>
+              <span className="block text-xs italic text-[#A98467] mt-1">{accion.maya}</span>
+            </button>
           ))}
         </div>
       </div>
-    </div>
+    </main>
   );
 }
+
+export default conReinicio(SalvaElCenote);

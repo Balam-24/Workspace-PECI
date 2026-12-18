@@ -1,5 +1,12 @@
-import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { barajar } from "../lib/azar";
+import { conReinicio } from "../lib/conReinicio";
+import { temas } from "../data/temas";
+import Encabezado from "../components/juego/Encabezado";
+import Marcador from "../components/juego/Marcador";
+import PantallaFinal from "../components/juego/PantallaFinal";
+
+const tema = temas.ambiente;
 
 const todasLasBasuras = [
   { id: 1,  nombre: "Botella de plástico",  maya: "Botella plástico",   emoji: "🍶", tipo: "reciclable" },
@@ -35,12 +42,8 @@ const contenedores = [
   { tipo: "peligroso",    label: "Peligroso",    maya: "K'aas",             emoji: "☣️", color: "bg-red-100 border-red-400",     text: "text-red-800",   glow: "hover:shadow-red-300" },
 ];
 
-function mezclar(arr) {
-  return [...arr].sort(() => Math.random() - 0.5);
-}
-
-export default function ClasificaBasura() {
-  const basuras = useMemo(() => mezclar(todasLasBasuras).slice(0, 12), []);
+function ClasificaBasura({ reiniciar }) {
+  const [basuras] = useState(() => barajar(todasLasBasuras).slice(0, 12));
 
   const [actual, setActual] = useState(0);
   const [puntaje, setPuntaje] = useState(0);
@@ -70,126 +73,37 @@ export default function ClasificaBasura() {
     }, 1200);
   };
 
-  const reiniciar = () => {
-    window.location.reload();
-  };
-
   const porcentaje = Math.round((puntaje / (basuras.length * 10)) * 100);
 
   if (terminado) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#DDE5D0] to-[#c5d4b5] flex flex-col items-center justify-center p-10 text-center">
-        <div className="bg-white rounded-[40px] shadow-2xl p-12 max-w-xl w-full relative overflow-hidden">
-          <div className="absolute top-4 right-4 text-6xl opacity-10">♻️</div>
-          <div className="absolute bottom-4 left-4 text-6xl opacity-10">🌿</div>
-
-          <div className="text-8xl mb-4">
-            {porcentaje >= 80 ? "🏆" : porcentaje >= 50 ? "👍" : "💪"}
-          </div>
-          <h2 className="text-4xl font-bold text-green-800 mb-1">¡Juego terminado!</h2>
-          <p className="italic text-[#A98467] mb-6">Ts'o'ok le báaxal</p>
-
-          <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-4 mb-6 border border-green-200">
-            <p className="text-5xl font-bold text-green-700">{puntaje} pts</p>
-            <p className="text-gray-500 mt-1">{porcentaje}% correcto</p>
-            <div className="w-full bg-gray-200 rounded-full h-3 mt-3">
-              <div className="bg-green-500 h-3 rounded-full transition-all" style={{width: `${porcentaje}%`}}/>
-            </div>
-          </div>
-
-          <div className="bg-[#FFF9E6] border-l-4 border-[#E9C46A] rounded-2xl p-6 text-left mb-6">
-            <p className="text-lg font-bold text-[#2C5F4D] mb-2">🌿 Reflexión</p>
-            <p className="text-gray-700 leading-relaxed">
-              {porcentaje >= 80
-                ? "¡Excelente! Clasificar la basura correctamente reduce la contaminación y protege los cenotes y la selva maya."
-                : porcentaje >= 50
-                ? "¡Buen intento! Recuerda que separar la basura es clave para cuidar el medio ambiente."
-                : "¡No te rindas! La naturaleza maya necesita tu ayuda. ¡Inténtalo de nuevo!"}
-            </p>
-            <p className="text-sm italic text-[#A98467] mt-3">
-              {porcentaje >= 80
-                ? "Jach ma'alob! U ts'a'abal ma'alob sojol ku xu'ulsik le contaminación."
-                : "Ko'ox kanik u kúuchil le lu'um"}
-            </p>
-          </div>
-
-          <div className="flex gap-4 justify-center">
-            <button onClick={reiniciar} className="bg-[#2C5F4D] text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Jugar de nuevo 🔄
-            </button>
-            <Link to="/medio-ambiente" className="bg-[#E9C46A] text-[#1E3D32] px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Volver
-            </Link>
-          </div>
-        </div>
-      </div>
+      <PantallaFinal
+        tema={tema}
+        titulo="¡Juego terminado!"
+        maya="Ts'o'ok le báaxal"
+        puntos={puntaje}
+        porcentaje={porcentaje}
+        icono="🌿"
+        reflexion={(p) =>
+          p >= 80
+            ? "¡Excelente! Clasificar la basura correctamente reduce la contaminación y protege los cenotes y la selva maya."
+            : p >= 50
+            ? "¡Buen intento! Recuerda que separar la basura es clave para cuidar el medio ambiente."
+            : "¡No te rindas! La naturaleza maya necesita tu ayuda. ¡Inténtalo de nuevo!"
+        }
+        reflexionMaya={porcentaje >= 80
+          ? "Jach ma'alob! U ts'a'abal ma'alob sojol ku xu'ulsik le contaminación."
+          : "Ko'ox kanik u kúuchil le lu'um"}
+        onReiniciar={reiniciar}
+        enlaces={[{ to: "/medio-ambiente", texto: "Volver" }]}
+      />
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#DDE5D0] to-[#c5d4b5] flex flex-col items-center">
-
-      {/* PARTÍCULAS */}
-{[
-  { emoji: "♻️", top: "10%",  left: "5%",  size: "80px", dur: "4s" },
-  { emoji: "🌿", top: "20%",  left: "90%", size: "75px", dur: "5s" },
-  { emoji: "🌱", top: "50%",  left: "3%",  size: "60px", dur: "6s" },
-  { emoji: "🍃", top: "70%",  left: "92%", size: "50px", dur: "3.5s" },
-  { emoji: "♻️", top: "80%",  left: "10%", size: "50px", dur: "7s" },
-  { emoji: "🌎", top: "35%",  left: "88%", size: "60px", dur: "5.5s" },
-  { emoji: "🍂", top: "60%",  left: "6%",  size: "50px", dur: "4.5s" },
-  { emoji: "🌿", top: "90%",  left: "85%", size: "70px", dur: "6.5s" },
-].map((p, i) => (
-  <span
-    key={i}
-    className="particle"
-    style={{
-      top: p.top,
-      left: p.left,
-      fontSize: p.size,
-      animationDuration: p.dur,
-      animationDelay: `${i * 0.5}s`,
-    }}
-  >
-    {p.emoji}
-  </span>
-))}
-
-      {/* HERO */}
-<div className="w-full bg-gradient-to-br from-[#1E3D32] to-[#2C5F4D] px-6 py-8 relative overflow-hidden">
-  <div className="absolute top-2 right-6 text-[80px] opacity-10">♻️</div>
-  <div className="absolute bottom-2 left-6 text-[60px] opacity-10">🌿</div>
-
-  <div className="max-w-2xl mx-auto relative z-10">
-    <Link to="/medio-ambiente" className="text-green-300 font-bold hover:text-white transition">
-      ← Volver
-    </Link>
-    <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-1">
-      ♻️ Clasifica la Basura
-    </h1>
-    <p className="italic text-green-300 mb-4">Ts'o'ok u páajtal le basura</p>
-  </div>
-</div>
-
-{/* STATS FIJOS */}
-<div className="sticky top-0 z-50 w-full bg-[#1E3D32] px-6 py-3 shadow-lg">
-  <div className="max-w-2xl mx-auto flex gap-4 justify-between items-center">
-    <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold text-lg">
-      ⭐ {puntaje} pts
-    </div>
-    <div className="flex-1">
-      <div className="w-full bg-white/20 rounded-full h-3">
-        <div
-          className="bg-[#E9C46A] h-3 rounded-full transition-all duration-500"
-          style={{ width: `${(actual / basuras.length) * 100}%` }}
-        />
-      </div>
-    </div>
-    <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold text-lg">
-      📦 {actual + 1}/{basuras.length}
-    </div>
-  </div>
-</div>
+    <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
+      <Encabezado tema={tema} volver="/medio-ambiente" titulo="♻️ Clasifica la Basura" maya="Ts'o'ok u páajtal le basura" />
+      <Marcador tema={tema} puntos={puntaje} avance={actual / basuras.length} contador={`📦 ${actual + 1}/${basuras.length}`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
@@ -231,6 +145,9 @@ export default function ClasificaBasura() {
           ))}
         </div>
       </div>
-    </div>
+    </main>
   );
-} 
+}
+
+export default conReinicio(ClasificaBasura);
+ 

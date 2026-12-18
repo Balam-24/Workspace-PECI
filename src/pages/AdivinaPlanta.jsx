@@ -1,5 +1,12 @@
-import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { barajar } from "../lib/azar";
+import { conReinicio } from "../lib/conReinicio";
+import { temas } from "../data/temas";
+import Encabezado from "../components/juego/Encabezado";
+import Marcador from "../components/juego/Marcador";
+import PantallaFinal from "../components/juego/PantallaFinal";
+
+const tema = temas.milpa;
 
 const plantas = [
   {
@@ -100,12 +107,8 @@ const plantas = [
   },
 ];
 
-function mezclar(arr) {
-  return [...arr].sort(() => Math.random() - 0.5);
-}
-
-export default function AdivinaPlanta() {
-  const plantasMezcladas = useMemo(() => mezclar(plantas), []);
+function AdivinaPlanta({ reiniciar }) {
+  const [plantasMezcladas] = useState(() => barajar(plantas));
   const [actual, setActual] = useState(0);
   const [pistaActual, setPistaActual] = useState(0);
   const [seleccion, setSeleccion] = useState(null);
@@ -128,76 +131,35 @@ export default function AdivinaPlanta() {
     }, 1200);
   };
 
-  const reiniciar = () => window.location.reload();
   const porcentaje = Math.round((puntaje / (plantasMezcladas.length * 30)) * 100);
 
   if (terminado) {
     return (
-      <div className="min-h-screen bg-[#FFF9E6] flex flex-col items-center justify-center p-10 text-center">
-        <div className="bg-white rounded-[40px] shadow-2xl p-12 max-w-xl w-full relative overflow-hidden">
-          <div className="absolute top-4 right-4 text-6xl opacity-10">🌽</div>
-          <div className="text-8xl mb-4">{porcentaje >= 80 ? "🏆" : porcentaje >= 50 ? "👍" : "💪"}</div>
-          <h2 className="text-4xl font-bold text-yellow-800 mb-1">¡Juego terminado!</h2>
-          <p className="italic text-[#A98467] mb-6">Ts'o'ok le báaxal</p>
-          <div className="bg-yellow-50 rounded-2xl p-4 mb-6 border border-yellow-200">
-            <p className="text-5xl font-bold text-yellow-700">{puntaje} pts</p>
-            <p className="text-gray-500 mt-1">{porcentaje}% correcto</p>
-          </div>
-          <div className="bg-[#FFF9E6] border-l-4 border-[#E9C46A] rounded-2xl p-6 text-left mb-6">
-            <p className="text-lg font-bold text-[#2C5F4D] mb-2">🌽 Reflexión</p>
-            <p className="text-gray-700 leading-relaxed">
-              {porcentaje >= 80
-                ? "¡Excelente! La milpa maya es un sistema de cultivo sabio que ha alimentado a nuestro pueblo por miles de años."
-                : porcentaje >= 50
-                ? "¡Buen intento! Las plantas de la milpa son fundamentales para la cultura maya."
-                : "¡No te rindas! La milpa es la base de la alimentación maya. ¡Inténtalo de nuevo!"}
-            </p>
-            <p className="text-sm italic text-[#A98467] mt-3">
-              Le kool maya u yuum u hanal k kaajal — La milpa maya es el corazón de nuestra alimentación
-            </p>
-          </div>
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button onClick={reiniciar} className="bg-yellow-600 text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 transition">
-              Jugar de nuevo 🔄
-            </button>
-            <Link to="/game/milpa" className="bg-[#E9C46A] text-[#1E3D32] px-8 py-3 rounded-2xl font-bold hover:scale-105 transition">
-              Volver
-            </Link>
-          </div>
-        </div>
-      </div>
+      <PantallaFinal
+        tema={tema}
+        titulo="¡Juego terminado!"
+        maya="Ts'o'ok le báaxal"
+        puntos={puntaje}
+        porcentaje={porcentaje}
+        icono="🌽"
+        reflexion={(p) =>
+          p >= 80
+            ? "¡Excelente! La milpa maya es un sistema de cultivo sabio que ha alimentado a nuestro pueblo por miles de años."
+            : p >= 50
+            ? "¡Buen intento! Las plantas de la milpa son fundamentales para la cultura maya."
+            : "¡No te rindas! La milpa es la base de la alimentación maya. ¡Inténtalo de nuevo!"
+        }
+        reflexionMaya="Le kool maya u yuum u hanal k kaajal — La milpa maya es el corazón de nuestra alimentación"
+        onReiniciar={reiniciar}
+        enlaces={[{ to: "/game/milpa", texto: "Volver" }]}
+      />
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FFF9E6] flex flex-col items-center">
-
-      {/* HERO */}
-      <div className="w-full bg-gradient-to-br from-[#854F0B] to-[#E9C46A] px-6 py-8 relative overflow-hidden">
-        <div className="absolute top-2 right-6 text-[80px] opacity-10">🌽</div>
-        <div className="absolute bottom-2 left-6 text-[60px] opacity-10">🌿</div>
-        <div className="max-w-2xl mx-auto relative z-10">
-          <Link to="/game/milpa" className="text-yellow-100 font-bold hover:text-white transition">← Volver</Link>
-          <h1 className="text-4xl font-bold text-white mt-3 mb-1">🎴 Adivina la Planta</h1>
-          <p className="italic text-yellow-100 mb-2">Na'at le paak'al</p>
-        </div>
-      </div>
-
-      {/* STATS */}
-      <div className="sticky top-0 z-50 w-full bg-[#854F0B] px-6 py-3 shadow-lg">
-        <div className="max-w-2xl mx-auto flex gap-4 justify-between items-center">
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">⭐ {puntaje} pts</div>
-          <div className="flex-1">
-            <div className="w-full bg-white/20 rounded-full h-3">
-              <div className="bg-[#E9C46A] h-3 rounded-full transition-all duration-500"
-                style={{ width: `${(actual / plantasMezcladas.length) * 100}%` }} />
-            </div>
-          </div>
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">
-            {actual + 1}/{plantasMezcladas.length}
-          </div>
-        </div>
-      </div>
+    <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
+      <Encabezado tema={tema} volver="/game/milpa" titulo="🎴 Adivina la Planta" maya="Na'at le paak'al" />
+      <Marcador tema={tema} puntos={puntaje} avance={actual / plantasMezcladas.length} contador={`${actual + 1}/${plantasMezcladas.length}`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
@@ -259,6 +221,8 @@ export default function AdivinaPlanta() {
           </p>
         )}
       </div>
-    </div>
+    </main>
   );
 }
+
+export default conReinicio(AdivinaPlanta);

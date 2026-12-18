@@ -1,5 +1,12 @@
-import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { barajar } from "../lib/azar";
+import { conReinicio } from "../lib/conReinicio";
+import { temas } from "../data/temas";
+import Encabezado from "../components/juego/Encabezado";
+import Marcador from "../components/juego/Marcador";
+import PantallaFinal from "../components/juego/PantallaFinal";
+
+const tema = temas.selva;
 
 const preguntas = [
   {
@@ -124,12 +131,8 @@ const preguntas = [
   },
 ];
 
-function mezclar(arr) {
-  return [...arr].sort(() => Math.random() - 0.5);
-}
-
-export default function TriviaArbol() {
-  const preguntasMezcladas = useMemo(() => mezclar(preguntas), []);
+function TriviaArbol({ reiniciar }) {
+  const [preguntasMezcladas] = useState(() => barajar(preguntas));
   const [actual, setActual] = useState(0);
   const [puntaje, setPuntaje] = useState(0);
   const [seleccion, setSeleccion] = useState(null);
@@ -148,88 +151,35 @@ export default function TriviaArbol() {
     }, 1200);
   };
 
-  const reiniciar = () => {
-    setActual(0);
-    setPuntaje(0);
-    setSeleccion(null);
-    setTerminado(false);
-  };
-
   const porcentaje = Math.round((puntaje / (preguntasMezcladas.length * 10)) * 100);
 
   if (terminado) {
     return (
-      <div className="min-h-screen bg-[#E8F5E9] flex flex-col items-center justify-center p-10 text-center">
-        <div className="bg-white rounded-[40px] shadow-2xl p-12 max-w-xl w-full relative overflow-hidden">
-          <div className="absolute top-4 right-4 text-6xl opacity-10">🌳</div>
-          <div className="text-8xl mb-4">{porcentaje >= 80 ? "🏆" : porcentaje >= 50 ? "👍" : "💪"}</div>
-          <h2 className="text-4xl font-bold text-green-800 mb-1">¡Trivia terminada!</h2>
-          <p className="italic text-[#A98467] mb-6">Ts'o'ok le trivia</p>
-          <div className="bg-green-50 rounded-2xl p-4 mb-6 border border-green-200">
-            <p className="text-5xl font-bold text-green-700">{puntaje} pts</p>
-            <p className="text-gray-500 mt-1">{porcentaje}% correcto</p>
-            <div className="w-full bg-gray-200 rounded-full h-3 mt-3">
-              <div className="bg-green-500 h-3 rounded-full" style={{width: `${porcentaje}%`}}/>
-            </div>
-          </div>
-          <div className="bg-[#FFF9E6] border-l-4 border-[#E9C46A] rounded-2xl p-6 text-left mb-6">
-            <p className="text-lg font-bold text-[#2C5F4D] mb-2">🌳 Reflexión</p>
-            <p className="text-gray-700 leading-relaxed">
-              {porcentaje >= 80
-                ? "¡Eres un verdadero guardián de la selva maya! Los árboles son la memoria viva de nuestra tierra. Cuidarlos es cuidar nuestra historia."
-                : porcentaje >= 50
-                ? "¡Vas bien! La selva maya es uno de los ecosistemas más importantes del mundo. Cada árbol que protegemos es un futuro que salvamos."
-                : "¡Sigue aprendiendo! La selva maya nos enseña que todo está conectado. Los árboles, los animales y las personas somos uno."}
-            </p>
-            <p className="text-sm italic text-[#A98467] mt-3">
-              Le k'áax maya u puksi'ik'al k lu'um — La selva maya es el corazón de nuestra tierra
-            </p>
-          </div>
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button onClick={reiniciar} className="bg-[#1B5E20] text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Jugar de nuevo 🔄
-            </button>
-            <Link to="/game/arbol/mapa" className="bg-[#E9C46A] text-[#1E3D32] px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Completa en Maya 🔤
-            </Link>
-            <Link to="/game/arbol" className="bg-green-100 text-green-800 px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Volver
-            </Link>
-          </div>
-        </div>
-      </div>
+      <PantallaFinal
+        tema={tema}
+        titulo="¡Trivia terminada!"
+        maya="Ts'o'ok le trivia"
+        puntos={puntaje}
+        porcentaje={porcentaje}
+        icono="🌳"
+        reflexion={(p) =>
+          p >= 80
+            ? "¡Eres un verdadero guardián de la selva maya! Los árboles son la memoria viva de nuestra tierra. Cuidarlos es cuidar nuestra historia."
+            : p >= 50
+            ? "¡Vas bien! La selva maya es uno de los ecosistemas más importantes del mundo. Cada árbol que protegemos es un futuro que salvamos."
+            : "¡Sigue aprendiendo! La selva maya nos enseña que todo está conectado. Los árboles, los animales y las personas somos uno."
+        }
+        reflexionMaya="Le k'áax maya u puksi'ik'al k lu'um — La selva maya es el corazón de nuestra tierra"
+        onReiniciar={reiniciar}
+        enlaces={[{ to: "/game/arbol/mapa", texto: "Completa en Maya 🔤" }, { to: "/game/arbol", texto: "Volver" }]}
+      />
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#E8F5E9] flex flex-col items-center">
-
-      {/* HERO */}
-      <div className="w-full bg-gradient-to-br from-[#1B5E20] to-[#2E7D32] px-6 py-8 relative overflow-hidden">
-        <div className="absolute top-2 right-6 text-[80px] opacity-10">❓</div>
-        <div className="absolute bottom-2 left-6 text-[60px] opacity-10">🌳</div>
-        <div className="max-w-2xl mx-auto relative z-10">
-          <Link to="/game/arbol" className="text-green-100 font-bold hover:text-white transition">← Volver</Link>
-          <h1 className="text-4xl font-bold text-white mt-3 mb-1">❓ Trivia de la Selva</h1>
-          <p className="italic text-green-100 mb-2">Trivia k'áax</p>
-        </div>
-      </div>
-
-      {/* STATS */}
-      <div className="sticky top-0 z-50 w-full bg-[#1B5E20] px-6 py-3 shadow-lg">
-        <div className="max-w-2xl mx-auto flex gap-4 justify-between items-center">
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">⭐ {puntaje} pts</div>
-          <div className="flex-1">
-            <div className="w-full bg-white/20 rounded-full h-3">
-              <div className="bg-[#E9C46A] h-3 rounded-full transition-all duration-500"
-                style={{ width: `${(actual / preguntasMezcladas.length) * 100}%` }} />
-            </div>
-          </div>
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">
-            {actual + 1}/{preguntasMezcladas.length}
-          </div>
-        </div>
-      </div>
+    <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
+      <Encabezado tema={tema} volver="/game/arbol" titulo="❓ Trivia de la Selva" maya="Trivia k'áax" />
+      <Marcador tema={tema} puntos={puntaje} avance={actual / preguntasMezcladas.length} contador={`${actual + 1}/${preguntasMezcladas.length}`} />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
@@ -273,6 +223,8 @@ export default function TriviaArbol() {
           </p>
         )}
       </div>
-    </div>
+    </main>
   );
 }
+
+export default conReinicio(TriviaArbol);

@@ -1,5 +1,12 @@
 import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { barajar } from "../lib/azar";
+import { conReinicio } from "../lib/conReinicio";
+import { temas } from "../data/temas";
+import Encabezado from "../components/juego/Encabezado";
+import Marcador from "../components/juego/Marcador";
+import PantallaFinal from "../components/juego/PantallaFinal";
+
+const tema = temas.selva;
 
 const arboles = [
   { es: "Ceiba",       maya: "Yaxche'",  emoji: "🌲", dato: "Árbol sagrado de los mayas" },
@@ -12,17 +19,13 @@ const arboles = [
   { es: "Tzalam",      maya: "Ts'alam",  emoji: "🌴", dato: "Madera usada en construcción maya" },
 ];
 
-function mezclar(arr) {
-  return [...arr].sort(() => Math.random() - 0.5);
-}
-
-export default function MapaSelva() {
+function MapaSelva({ reiniciar }) {
   const [fase, setFase] = useState("aprender"); // aprender | jugar | terminado
   const [actual, setActual] = useState(0);
   const [letrasElegidas, setLetrasElegidas] = useState([]);
   const [feedback, setFeedback] = useState(null);
   const [puntaje, setPuntaje] = useState(0);
-  const arbolesJuego = useMemo(() => mezclar(arboles), []);
+  const [arbolesJuego] = useState(() => barajar(arboles));
 
   const arbol = arbolesJuego[actual];
 
@@ -30,7 +33,7 @@ export default function MapaSelva() {
   const letrasDisponibles = useMemo(() => {
     if (!arbol) return [];
     const extras = "aeiouklmnpstch'".split("").filter(l => !arbol.maya.includes(l)).slice(0, 4);
-    return mezclar([...new Set([...arbol.maya.split(""), ...extras])]);
+    return barajar([...new Set([...arbol.maya.split(""), ...extras])]);
   }, [arbol]);
 
   const elegirLetra = (letra) => {
@@ -59,30 +62,15 @@ export default function MapaSelva() {
     setLetrasElegidas(prev => prev.slice(0, -1));
   };
 
-  const reiniciar = () => {
-    setFase("aprender");
-    setActual(0);
-    setLetrasElegidas([]);
-    setFeedback(null);
-    setPuntaje(0);
-  };
-
   const porcentaje = Math.round((puntaje / (arbolesJuego.length * 20)) * 100);
 
   // PANTALLA APRENDER
   if (fase === "aprender") {
     return (
-      <div className="min-h-screen bg-[#E8F5E9] flex flex-col items-center">
-        <div className="w-full bg-gradient-to-br from-[#1B5E20] to-[#2E7D32] px-6 py-8 relative overflow-hidden">
-          <div className="absolute top-2 right-6 text-[80px] opacity-10">🌳</div>
-          <div className="absolute bottom-2 left-6 text-[60px] opacity-10">🌿</div>
-          <div className="max-w-3xl mx-auto relative z-10">
-            <Link to="/game/arbol" className="text-green-100 font-bold hover:text-white transition">← Volver</Link>
-            <h1 className="text-4xl font-bold text-white mt-3 mb-1">📚 Aprende los Árboles</h1>
-            <p className="italic text-green-100 mb-2">Ka'ansaj le che'ob maya</p>
-            <p className="text-green-50 text-sm">Estudia los nombres en maya antes de jugar</p>
-          </div>
-        </div>
+      <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
+        <Encabezado tema={tema} volver="/game/arbol" titulo="📚 Aprende los Árboles" maya="Ka'ansaj le che'ob maya">
+          <p className="text-green-50 text-sm">Estudia los nombres en maya antes de jugar</p>
+        </Encabezado>
 
         <div className="p-6 w-full max-w-3xl">
           <p className="text-center text-green-800 font-bold text-lg mb-2">
@@ -110,84 +98,47 @@ export default function MapaSelva() {
             ¡Ya lo sé, a jugar! 🎯
           </button>
         </div>
-      </div>
+      </main>
     );
   }
 
   // PANTALLA TERMINADO
   if (fase === "terminado") {
     return (
-      <div className="min-h-screen bg-[#E8F5E9] flex flex-col items-center justify-center p-10 text-center">
-        <div className="bg-white rounded-[40px] shadow-2xl p-12 max-w-xl w-full relative overflow-hidden">
-          <div className="absolute top-4 right-4 text-6xl opacity-10">🌳</div>
-          <div className="text-8xl mb-4">{porcentaje >= 80 ? "🏆" : porcentaje >= 50 ? "👍" : "💪"}</div>
-          <h2 className="text-4xl font-bold text-green-800 mb-1">¡Juego terminado!</h2>
-          <p className="italic text-[#A98467] mb-6">Ts'o'ok le báaxal</p>
-          <div className="bg-green-50 rounded-2xl p-4 mb-6 border border-green-200">
-            <p className="text-5xl font-bold text-green-700">{puntaje} pts</p>
-            <p className="text-gray-500 mt-1">{porcentaje}% correcto</p>
-            <div className="w-full bg-gray-200 rounded-full h-3 mt-3">
-              <div className="bg-green-500 h-3 rounded-full" style={{width: `${porcentaje}%`}}/>
-            </div>
-          </div>
-          <div className="bg-[#FFF9E6] border-l-4 border-[#E9C46A] rounded-2xl p-6 text-left mb-6">
-            <p className="text-lg font-bold text-[#2C5F4D] mb-2">🌳 Reflexión</p>
-            <p className="text-gray-700 leading-relaxed">
-              {porcentaje >= 80
-                ? "¡Excelente! Conoces los nombres mayas de los árboles. Cada palabra maya que aprendes ayuda a mantener viva esta lengua milenaria."
-                : porcentaje >= 50
-                ? "¡Buen intento! Los árboles mayas tienen nombres muy especiales. ¡Sigue practicando!"
-                : "¡No te rindas! Puedes repasar la lista y volver a intentarlo."}
-            </p>
-            <p className="text-sm italic text-[#A98467] mt-3">
-              Le che'ob maya u k'aaba' ku kuxtal ich k t'aan — Los árboles mayas viven en nuestra lengua
-            </p>
-          </div>
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button onClick={reiniciar} className="bg-green-700 text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Jugar de nuevo 🔄
-            </button>
-            <Link to="/game/arbol/trivia" className="bg-[#E9C46A] text-[#1E3D32] px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Jugar Trivia ❓
-            </Link>
-            <Link to="/game/arbol" className="bg-green-100 text-green-800 px-8 py-3 rounded-2xl font-bold hover:scale-105 transition shadow-lg">
-              Volver
-            </Link>
-          </div>
-        </div>
-      </div>
+      <PantallaFinal
+        tema={tema}
+        titulo="¡Juego terminado!"
+        maya="Ts'o'ok le báaxal"
+        puntos={puntaje}
+        porcentaje={porcentaje}
+        icono="🌳"
+        reflexion={(p) =>
+          p >= 80
+            ? "¡Excelente! Conoces los nombres mayas de los árboles. Cada palabra maya que aprendes ayuda a mantener viva esta lengua milenaria."
+            : p >= 50
+            ? "¡Buen intento! Los árboles mayas tienen nombres muy especiales. ¡Sigue practicando!"
+            : "¡No te rindas! Puedes repasar la lista y volver a intentarlo."
+        }
+        reflexionMaya="Le che'ob maya u k'aaba' ku kuxtal ich k t'aan — Los árboles mayas viven en nuestra lengua"
+        onReiniciar={reiniciar}
+        enlaces={[
+          { to: "/game/arbol/trivia", texto: "Jugar Trivia ❓" },
+          { to: "/game/arbol", texto: "Volver" },
+        ]}
+      />
     );
   }
 
   // PANTALLA JUEGO
   return (
-    <div className="min-h-screen bg-[#E8F5E9] flex flex-col items-center">
-
-      {/* HERO */}
-      <div className="w-full bg-gradient-to-br from-[#1B5E20] to-[#2E7D32] px-6 py-8 relative overflow-hidden">
-        <div className="absolute top-2 right-6 text-[80px] opacity-10">🌳</div>
-        <div className="max-w-2xl mx-auto relative z-10">
-          <Link to="/game/arbol" className="text-green-100 font-bold hover:text-white transition">← Volver</Link>
-          <h1 className="text-4xl font-bold text-white mt-3 mb-1">🔤 Completa en Maya</h1>
-          <p className="italic text-green-100 mb-2">Ts'o'ok u k'aaba' maya</p>
-        </div>
-      </div>
-
-      {/* STATS */}
-      <div className="sticky top-0 z-50 w-full bg-[#1B5E20] px-6 py-3 shadow-lg">
-        <div className="max-w-2xl mx-auto flex gap-4 justify-between items-center">
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">⭐ {puntaje} pts</div>
-          <div className="flex-1">
-            <div className="w-full bg-white/20 rounded-full h-3">
-              <div className="bg-[#E9C46A] h-3 rounded-full transition-all duration-500"
-                style={{ width: `${(actual / arbolesJuego.length) * 100}%` }} />
-            </div>
-          </div>
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">
-            {actual + 1}/{arbolesJuego.length}
-          </div>
-        </div>
-      </div>
+    <main className={`min-h-screen flex flex-col items-center ${tema.pagina}`}>
+      <Encabezado tema={tema} volver="/game/arbol" titulo="🔤 Completa en Maya" maya="Ts'o'ok u k'aaba' maya" />
+      <Marcador
+        tema={tema}
+        puntos={puntaje}
+        avance={actual / arbolesJuego.length}
+        contador={`${actual + 1}/${arbolesJuego.length}`}
+      />
 
       <div className="p-6 flex flex-col items-center w-full max-w-2xl">
 
@@ -267,6 +218,8 @@ export default function MapaSelva() {
           📚 Ver lista de árboles
         </button>
       </div>
-    </div>
+    </main>
   );
 }
+
+export default conReinicio(MapaSelva);

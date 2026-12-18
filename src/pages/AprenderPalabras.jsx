@@ -1,7 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { temas } from "../data/temas";
+import Encabezado from "../components/juego/Encabezado";
+import Marcador from "../components/juego/Marcador";
 import { categorias } from "../data/vocabulario";
-import { pronunciar } from "../data/voz";
+import { pronunciar } from "../lib/voz";
+
+const tema = temas.lengua;
 
 export default function AprenderPalabras() {
   const [categoriaActiva, setCategoriaActiva] = useState(0);
@@ -25,28 +29,11 @@ export default function AprenderPalabras() {
   const totalPalabras = categorias.reduce((acc, c) => acc + c.palabras.length, 0);
 
   return (
-    <div className="min-h-screen" style={{backgroundColor: "#90CAF9"}}>
-      {/* HERO */}
-      <div className="relative px-8 py-10 overflow-hidden" style={{backgroundColor: "#1565C0"}}>
-        <div className="absolute top-4 right-8 text-[100px] opacity-10">🔤</div>
-        <div className="absolute bottom-4 left-8 text-[80px] opacity-10">📚</div>
-        <div className="max-w-4xl mx-auto relative z-10">
-          <Link to="/lengua-maya" className="text-purple-100 font-bold hover:text-white transition">← Volver</Link>
-          <h1 className="text-4xl font-bold text-white mt-3 mb-1">🔤 Aprende Palabras</h1>
-          <p className="italic text-purple-100 mb-2">Ka'ansaj u k'aaba'</p>
-          <p className="text-purple-50 text-sm">Toca una palabra para aprender cómo se dice en maya y escucharla</p>
-        </div>
-      </div>
-
-      {/* STATS */}
-    <div className="sticky top-0 z-50 w-full px-6 py-3 shadow-lg" style={{backgroundColor: "#0D47A1"}}>
-        <div className="max-w-4xl mx-auto flex justify-between items-center">
-          <p className="text-white font-bold">📚 Palabras aprendidas</p>
-          <div className="bg-white/20 rounded-2xl px-4 py-2 text-white font-bold">
-            {totalAprendidas} / {totalPalabras}
-          </div>
-        </div>
-      </div>
+    <main className={`min-h-screen ${tema.pagina}`}>
+      <Encabezado tema={tema} volver="/lengua-maya" titulo="🔤 Aprende Palabras" maya="Ka'ansaj u k'aaba'">
+        <p className="text-purple-50 text-sm">Toca una palabra para aprender cómo se dice en maya y escucharla</p>
+      </Encabezado>
+      <Marcador tema={tema} etiqueta="📚 Palabras aprendidas" contador={`${totalAprendidas} / ${totalPalabras}`} />
 
       <div className="p-6 max-w-4xl mx-auto">
 
@@ -125,6 +112,6 @@ export default function AprenderPalabras() {
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 }
