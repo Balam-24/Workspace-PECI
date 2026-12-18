@@ -24,6 +24,8 @@
   --color-ocre-claro: #fbf0d4;
   --color-azul-maya: #176c8a;
   --color-jade: #256f50;
+  --color-turquesa-maya: #2a8c75;
+  --color-selva-noche: #1c4634;
 }
 
 /* Cada sección define su color (--hilo), el color del texto encima (--sobre-hilo)
