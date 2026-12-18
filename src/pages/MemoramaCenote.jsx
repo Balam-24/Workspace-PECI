@@ -70,6 +70,8 @@ function MemoramaCenote({ reiniciar }) {
   if (terminado) {
     return (
       <PantallaFinal
+        juego="memorama-cenote"
+        registro={{ puntos: null, porcentaje: Math.min(100, Math.round((pares.length / intentos) * 100)) }}
         tema={tema}
         titulo="¡Lo lograste!"
         maya="Ts'o'ok le báaxal — ¡Terminaste!"

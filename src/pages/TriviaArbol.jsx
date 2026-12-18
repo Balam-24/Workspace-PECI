@@ -156,6 +156,7 @@ function TriviaArbol({ reiniciar }) {
   if (terminado) {
     return (
       <PantallaFinal
+        juego="trivia-selva"
         tema={tema}
         titulo="¡Trivia terminada!"
         maya="Ts'o'ok le trivia"

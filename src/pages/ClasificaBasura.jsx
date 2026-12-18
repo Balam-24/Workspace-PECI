@@ -78,6 +78,7 @@ function ClasificaBasura({ reiniciar }) {
   if (terminado) {
     return (
       <PantallaFinal
+        juego="clasifica-basura"
         tema={tema}
         titulo="¡Juego terminado!"
         maya="Ts'o'ok le báaxal"

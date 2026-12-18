@@ -48,6 +48,7 @@ function ConstruyeMilpa({ reiniciar }) {
   if (terminado) {
     return (
       <PantallaFinal
+        juego="construye-milpa"
         tema={tema}
         titulo="¡Milpa completa!"
         maya="Ts'o'ok le kool — ¡Terminaste!"

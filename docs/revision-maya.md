@@ -45,3 +45,8 @@ Estos textos se escribieron o cambiaron después de la auditoría. Para no inven
 ## La voz
 
 El botón 🔊 usa la voz en español del navegador, que no pronuncia el saltillo ni las vocales largas del maya. Lo ideal es grabar a hablantes reales y reproducir esos audios.
+
+## Logros (solo en español por ahora)
+
+Los nombres de los logros de la página de progreso (`src/data/logros.js`) no tienen traducción al maya:
+Guardián del cenote, Cuidador de la selva, Milpero, Amigo del planeta, Conocedor de plantas y Aprendiz de maya.

@@ -1,9 +1,17 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../contexto/AuthContexto";
+import { guardarResultado } from "../../lib/progreso";
 import Franja from "../bordado/Franja";
 
 // Pantalla al terminar un juego: la franja se borda, luego el resultado, la reflexión y los botones.
 // `reflexion` puede ser texto o una función que recibe el porcentaje.
+// Al aparecer guarda el resultado en el progreso del niño (una vez por partida).
+// `juego` es el id de src/data/juegos.js; `registro` sustituye a { puntos, porcentaje } si el juego
+// mide de otra forma (el memorama cuenta intentos).
 export default function PantallaFinal({
+  juego,
+  registro,
   tema,
   titulo,
   maya,
@@ -16,6 +24,22 @@ export default function PantallaFinal({
   enlaces = [],
 }) {
   const texto = typeof reflexion === "function" ? reflexion(porcentaje) : reflexion;
+  const { usuario } = useAuth();
+  const [guardado, setGuardado] = useState("guardando");
+  const yaGuardado = useRef(false);
+  const datos = registro ?? { puntos, porcentaje };
+
+  useEffect(() => {
+    // El ref evita guardar dos veces cuando React monta el efecto de nuevo en desarrollo.
+    if (yaGuardado.current || !usuario || !juego) return;
+    yaGuardado.current = true;
+    guardarResultado(usuario.uid, juego, datos)
+      .then(() => setGuardado("listo"))
+      .catch((e) => {
+        console.warn("No se pudo guardar el progreso", e);
+        setGuardado("error");
+      });
+  });
 
   return (
     <main className={`min-h-screen flex flex-col items-center justify-center p-6 md:p-10 bg-selva text-hilo ${tema.hilo}`}>
@@ -45,6 +69,14 @@ export default function PantallaFinal({
               <p className="leading-relaxed">{texto}</p>
               {reflexionMaya && <p lang="yua" className="text-sm italic text-caoba mt-3">{reflexionMaya}</p>}
             </div>
+          )}
+
+          {juego && (
+            <p role="status" className={`text-sm mb-4 ${guardado === "error" ? "text-caoba font-bold" : "text-tinta"}`}>
+              {guardado === "guardando" && "Guardando en tu progreso…"}
+              {guardado === "listo" && "Guardado en tu progreso."}
+              {guardado === "error" && "No se pudo guardar tu progreso. Revisa tu conexión a internet."}
+            </p>
           )}
 
           <div className="flex gap-3 justify-center flex-wrap">

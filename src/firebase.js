@@ -11,7 +11,7 @@ const firebaseConfig = {
   measurementId: "G-9929DWWYFZ"
 };
 
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const provider = new GoogleAuthProvider();
-// Firestore se agregará en la fase de progreso; importarlo sin usarlo pesaba ~300 KB.
+// Firestore se carga aparte, solo cuando hace falta (src/lib/progreso.js): pesa ~300 KB.

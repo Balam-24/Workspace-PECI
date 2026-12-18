@@ -106,6 +106,7 @@ function MapaSelva({ reiniciar }) {
   if (fase === "terminado") {
     return (
       <PantallaFinal
+        juego="mapa-selva"
         tema={tema}
         titulo="¡Juego terminado!"
         maya="Ts'o'ok le báaxal"

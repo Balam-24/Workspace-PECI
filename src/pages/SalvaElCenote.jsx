@@ -50,6 +50,7 @@ function SalvaElCenote({ reiniciar }) {
   if (terminado) {
     return (
       <PantallaFinal
+        juego="salva-cenote"
         tema={tema}
         titulo="¡Cenote salvado!"
         maya="Ts'o'ok le báaxal"

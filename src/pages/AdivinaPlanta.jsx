@@ -136,6 +136,7 @@ function AdivinaPlanta({ reiniciar }) {
   if (terminado) {
     return (
       <PantallaFinal
+        juego="adivina-planta"
         tema={tema}
         titulo="¡Juego terminado!"
         maya="Ts'o'ok le báaxal"

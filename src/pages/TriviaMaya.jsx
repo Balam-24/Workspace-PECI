@@ -120,6 +120,7 @@ function TriviaMaya({ reiniciar }) {
   if (terminado) {
     return (
       <PantallaFinal
+        juego="trivia-maya"
         tema={tema}
         titulo="¡Trivia terminada!"
         maya="Ts'o'ok le trivia maaya"

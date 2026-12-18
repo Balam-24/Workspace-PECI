@@ -48,6 +48,7 @@ function IdentificaPlanta({ reiniciar }) {
   if (terminado) {
     return (
       <PantallaFinal
+        juego="identifica-planta"
         tema={tema}
         titulo="¡Juego terminado!"
         maya="Ts'o'ok le báaxal"

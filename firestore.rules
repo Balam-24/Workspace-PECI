@@ -1,0 +1,26 @@
+rules_version = '2';
+
+// Reglas de MayaPlay. Se pegan en la consola de Firebase: Firestore Database > Reglas.
+// Cada niño solo puede leer y escribir su propio documento progreso/{uid}; nadie puede borrarlo
+// desde la app ni leer el de otro. Todo lo demás queda cerrado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /progreso/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['juegos'])
+        && request.resource.data.juegos is map
+        // Solo los ids de src/data/juegos.js.
+        && request.resource.data.juegos.keys().hasOnly([
+          'clasifica-basura', 'salva-cenote', 'memorama-cenote', 'mapa-selva', 'trivia-selva',
+          'adivina-planta', 'construye-milpa', 'trivia-maya', 'identifica-planta'
+        ]);
+    }
+
+    match /{todo=**} {
+      allow read, write: if false;
+    }
+  }
+}
